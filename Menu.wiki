@@ -1,15 +1,14 @@
 #summary menu structure of the wiki
 
 === [Overview] ===
-
 === [Installation] ===
-
   * GDSL
     * [Intel Intel x86 32/64 bit]
       * [IntelBenchmarks Intel decoder benchmarks]
     * [AVR Atmel AVR 8-bit]
     * [MSP430 TI MSP430 8-bit]
     * [Contributing]
+=== [Foo] ===
   * Specifications
     * [Intel Intel x86 32/64 bit]
       * [IntelBenchmarks Intel decoder benchmarks]
