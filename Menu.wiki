@@ -8,3 +8,7 @@
 
   * Intel
     * [IntelBenchmarks Intel decoder benchmarks]
+    * [WikiFAQ Wiki FAQ]
+    * [WikiSyntax Wiki Syntax]
+    * [WorkingWithGoogleGadgets Google Gadgets]
+      * [InterestingDeveloperGadgets Interesting Gadgets]
