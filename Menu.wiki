@@ -6,7 +6,7 @@
     * [WorkingWithGoogleGadgets Google Gadgets]
       * [InterestingDeveloperGadgets Interesting Gadgets]
 
-  * [Intel Intel x86 32/64 bit]
+  * Intel
     * [IntelBenchmarks Intel decoder benchmarks]
   * [AVR Atmel AVR 8-bit]
   * [MSP430 TI MSP430 8-bit]
