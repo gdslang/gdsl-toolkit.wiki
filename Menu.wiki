@@ -3,9 +3,9 @@
   * [Overview]
   * Installation
   * GDSL
-    * Syntax
-    * TypeInference Type Inference
-    * InterfacingC Interfacing to C
+    * [Syntax]
+    * [TypeInference Type Inference]
+    * [InterfacingC Interfacing to C]
   * Specifications
     * [Intel Intel x86 32/64 bit]
       * [IntelBenchmarks Intel decoder benchmarks]
