@@ -5,7 +5,7 @@
 === [Installation] ===
 
 === GDSL ===
-  * [Syntax]
+  * [Syntax Syntax]
   * [TypeInference Type Inference]
   * [InterfacingC Interfacing to C]
 
