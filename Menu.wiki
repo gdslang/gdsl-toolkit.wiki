@@ -5,7 +5,7 @@
 === [Installation] ===
 
 === GDSL ===
-  * [Syntax]
+  * [Contributing]
 
 === Specifications ===
   * [Intel Intel x86 32/64 bit]
