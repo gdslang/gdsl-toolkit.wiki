@@ -1,7 +1,7 @@
 #summary menu structure of the wiki
 
   * Intel
-    * [IntelBenchmarks Wiki FAQ]
+    * [IntelBenchmarks Intel decoder benchmarks]
     * [WikiSyntax Wiki Syntax]
     * [WorkingWithGoogleGadgets Google Gadgets]
       * [InterestingDeveloperGadgets Interesting Gadgets]
