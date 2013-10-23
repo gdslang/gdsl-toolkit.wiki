@@ -1,22 +1,30 @@
+# vim: tw=80:fo+=t
 #summary Overview of the GDSL toolkit.
 #labels Phase-Requirements
 
 = Introduction =
 
-The toolkit provides a front-end for the analysis of executable code. It is meant as a common platform to specify instruction decoders and translations into intermediate representations. It consists of a compiler from a domain specific language called GDSL to C (other target languages can be added) and several decoders and semantic translations. See [specifications] for a list of existing decoders and semantic translations.
+The toolkit provides a front-end for the analysis of executable code. It is
+meant as a common platform to specify instruction decoders and translations into
+intermediate representations. It consists of a compiler from a domain specific
+language called GDSL to C (other target languages can be added) and several
+decoders and semantic translations. See [specifications] for a list of existing
+decoders and semantic translations.
 
 == Generic Decoder Specification Language (GDSL) ==
 
-GDSL is an ML-like functional language that is designed to create decoders
-from byte streams to assembler instructions and from there to a semantics. Its
-design goals can be found
-[[http://www2.in.tum.de/bib/sepp12gdslDetails.html here]]. It was motivated by a discussion at a Dagstuhl seminar 12051 where the need for a public-domain cross-platform front-end was raised.
+GDSL is an ML-like functional language that is designed to create decoders from
+byte streams to assembler instructions and from there to a semantics. Its design
+goals can be found [[http://www2.in.tum.de/bib/sepp12gdslDetails.html here]]. It
+was motivated by a discussion at a Dagstuhl seminar 12051 where the need for a
+public-domain cross-platform front-end was raised.
 
 === Supported Architectures ===
 
 Currently, there are decoder specifications for the following architectures:
 
-  * Intel x86: The decoder handles all 893 Intel instructions. It  correctly distinguishes intermingled mandatory prefixes. 
+  * Intel x86: The decoder handles all 893 Intel instructions. It correctly
+    distinguishes intermingled mandatory prefixes. 
 
   * Atmel AVR 8-bit: A full decoder is available.
 
@@ -31,19 +39,20 @@ you do not think so, please let us know so that we can improve the language.
 
 Besides testing our decoders against other available decoders, our language
 contains a sophisticated type inference that infers standard Hindley-Milner
-types (as in ML or Haskell) but furthermore infers the length of bit vectors
-in the presence of concatenation and features row-polymorphic records. The
-latter are simply collections of field-name, value pairs. The inference is
-able to check that a field is defined whenever it is used. Besides obvious
-programming errors, the type inference has highlighted a few misprints in the
-Intel instruction manual (the version used is from May 2012):
+types (as in ML or Haskell) but furthermore infers the length of bit vectors in
+the presence of concatenation and features row-polymorphic records. The latter
+are simply collections of field-name, value pairs. The inference is able to
+check that a field is defined whenever it is used. Besides obvious programming
+errors, the type inference has highlighted a few misprints in the Intel
+instruction manual (the version used is from May 2012):
 
   * CVTDQ2PD and CVTPD2DQ with {{{f3}}} and {{{vex f3 0f}}} prefix lack an /r
 
-  * PSLLDQ and PSLRDQ are specified with /7 and /3, respectively, but a general register is used afterwards; we assume the instructions are valid for the more general /r
+  * PSLLDQ and PSLRDQ are specified with /7 and /3, respectively, but a general
+    register is used afterwards; we assume the instructions are valid for the
+    more general /r
 
   * multi-byte NOP instruction can only take {{{EAX}}} as argument
-
 
 
 = Details =
