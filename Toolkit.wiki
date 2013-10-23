@@ -32,3 +32,8 @@ given specifications. The following demo are included:
 == Libraries ==
 
 bar
+
+== Releases ==
+
+|| *Version* || *Date* || *URL* ||
+|| 0.9.0 || 23.10.2013 || http://code.google.com/p/gdsl-toolkit/source/browse/dist/gdsl-toolkit-0.9.0.tar.gz?repo=wiki ||
