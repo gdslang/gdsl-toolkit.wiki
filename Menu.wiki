@@ -12,3 +12,6 @@
     * [AVR Atmel AVR 8-bit]
     * [MSP430 TI MSP430 8-bit]
     * [Contributing]
+  * [Toolkit]
+    * [Libraries]
+    * [Tools]
