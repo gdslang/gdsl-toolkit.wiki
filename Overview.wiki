@@ -23,8 +23,7 @@ public-domain cross-platform front-end was raised.
 
 Currently, there are decoder specifications for the following architectures:
 
-  * Intel x86: The decoder handles all 893 Intel instructions. It correctly \
-    distinguishes intermingled mandatory prefixes. 
+  * Intel x86: The decoder handles all 893 Intel instructions. It correctly distinguishes intermingled mandatory prefixes. 
 
   * Atmel AVR 8-bit: A full decoder is available.
 
@@ -48,9 +47,7 @@ instruction manual (the version used is from May 2012):
 
   * CVTDQ2PD and CVTPD2DQ with {{{f3}}} and {{{vex f3 0f}}} prefix lack an /r
 
-  * PSLLDQ and PSLRDQ are specified with /7 and /3, respectively, but a general
-    register is used afterwards; we assume the instructions are valid for the
-    more general /r
+  * PSLLDQ and PSLRDQ are specified with /7 and /3, respectively, but a general register is used afterwards; we assume the instructions are valid for the more general /r
 
   * multi-byte NOP instruction can only take {{{EAX}}} as argument
 
