@@ -30,6 +30,9 @@ given specifications. The following demo applications are included:
 || [SemanticsCliDynamic semantics-cli-dynamic] || Like semantics-cli, but allows to dynamically load an architecture-specific frontend at runtime ||
 || [SemanticsCifCli semantics-cif-cli] || A tool demonstrating the RReil C interface ||
 || [Sweep sweep] || A tool that is able to decoder and translate binary files (with and without an ELF header); the tool records its runtime ||
+|| [LivenessSweep liveness-sweep] || A demonstration and benchmarking tool for the liveness analysis performed on RReil code ||
+|| [X86TestRunner x86-test-runner] || A debugging tool for the X86 specification which uses automatic test case generation ||
+|| [X86TestStatsRunner x86-test-stats-runner] || A correctness evaluation tool for the X86 specification which uses automatic test case generation ||
 
 == Libraries ==
 
