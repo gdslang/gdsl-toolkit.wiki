@@ -22,12 +22,14 @@ language.
 
 The toolkit includes a number of demo applications that show how to interface
 between C and GDSL programs and demonstrate the functionality offered by the
-given specifications. The following demo are included:
+given specifications. The following demo applications are included:
 
 || *Tool name* || *Description* ||
 || [DecoderCli decoder-cli] || A command line instruction decoder ||
 || [SemanticsCli semantics-cli] || A command line instruction decoder and semantic translator ||
 || [SemanticsCliDynamic semantics-cli-dynamic] || Like semantics-cli, but allows to dynamically load an architecture-specific frontend at runtime ||
+|| [SemanticsCifCli semantics-cif-cli] || A tool demonstrating the RReil C interface ||
+|| [Sweep sweep] || A tool that is able to decoder and translate binary files (with and without an ELF header); the tool records its runtime ||
 
 == Libraries ==
 
