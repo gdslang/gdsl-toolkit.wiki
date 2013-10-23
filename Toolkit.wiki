@@ -36,7 +36,18 @@ given specifications. The following demo applications are included:
 
 == Libraries ==
 
-bar
+In order to enhance code reuseability, the tools share parts of their
+implementation using libraries. The libraries can also be used by other
+applications that need to interface with a GDSL decoder or semantic translator.
+The following libraries are included:
+
+|| *Library name* || *Description* ||
+|| [LibUtil libutil] || A utility library that contains shared functionality which is independent from the GDSL toolkit ||
+|| [LibReadhex libreadhex || A library that facilitates the reading of formatted input ||
+|| [LibMemstream libmemstream || The POSIX memstream library for BSD (http://piumarta.com/software/memstream) ||
+|| [LibGdwrap libgdwrap || A legacy GDSL interface wrapper library ||
+|| [LibRReil librreil || The RReil C library ||
+|| [LibJRReil libjrreil || The GDSL RReil Java library; this library allows Java programs to translate machine code into RReil using the GDSL specifications ||
 
 == Releases ==
 
