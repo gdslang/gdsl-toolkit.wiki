@@ -1,4 +1,3 @@
-# vim: tw=80:fo+=t
 #summary Overview of the GDSL toolkit.
 #labels Phase-Requirements
 
