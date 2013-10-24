@@ -1,7 +1,7 @@
 In order to build the GDSL toolkit with its demo applications and libraries the
 following steps need to be followed.
 
-=== Dependencies ===
+= Dependencies =
 
 The GDSL compiler and core libraries require the following software to be on the
 current search PATH:
@@ -17,13 +17,15 @@ of the optional demo applications:
   * A C compiler that supports the C11 standard, e.g. a recent GCC
   * Libelf (http://www.mr511.de/software/) [>= version 0.152]
 
-Building the Application
+= Building the Application =
 
 As a first step, the sources need
 to be configured; the following command uses the default build settings that
 compile the x86 decoder with semantic translation:
 
+{{{
 ./configure
+}}}
 
 Other architectures can be chosen by passing the "--with-frontend=..." option to
 "./configure". For an overview of all available frontends and other options run
@@ -42,7 +44,7 @@ build and install the respective frontend. The demo applications and libraries
 are built but not installed by default; see "./configure --help" for information
 on how to change this.
 
-== Building from Sources ==
+= Building from Sources =
 
 Building from sources requires the following tools to be on the current search PATH:
 
