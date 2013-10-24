@@ -18,3 +18,4 @@
     * [Demos]
       * [DecoderCli decoder-cli]
       * [SemanticsCli semantics-cli]
+      * [SemanticsCliDynamic semantics-cli-dynamic]
