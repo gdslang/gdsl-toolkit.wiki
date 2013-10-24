@@ -13,9 +13,9 @@ sweep - decode and translate a file and collect statistical data
 The *sweep* tool reads machine instructions from a file and afterwards calls
 GDSL decoding and translation functions in order to decode and translate them.
 The user may either specify the byte range of the file to process manually or
-use an ELF file (in this case the instructions are taken from the .text section)
-The result is printed using the associated GDSL pretty printer. In the end, the
-tool prints statistics about the time and memory consumption.
+use an ELF file (in this case the instructions are taken from the .text
+section). The result is printed using the associated GDSL pretty printer. In the
+end, the tool prints statistics about the time and memory consumption.
 
 = Command Line Options =
 
