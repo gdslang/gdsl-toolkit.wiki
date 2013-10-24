@@ -16,3 +16,4 @@
     * [Libraries]
     * [Tools]
       * [DecoderCli decoder-cli]
+      * [SemanticsCli semantics-cli]
