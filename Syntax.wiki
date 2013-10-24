@@ -1,0 +1,5 @@
+= Syntax of GDSL =
+
+The syntax of GDSL is presented in
+[http://www2.in.tum.de/bib/sepp12gdslDetails.html GDSL: A Generic Decoder Specification Language for Interpreting Machine Language] and
+[http://www2.in.tum.de/bib/kranz13gdslDetails.html GDSL: A Universal Toolkit for Giving Semantics to Machine Language].

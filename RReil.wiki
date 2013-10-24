@@ -46,7 +46,7 @@ RReil code. Thus, is possible to apply this and other optimizations to any RReil
 programs. In particular, the same optimizations that work for RReil semantics
 obtained from translating Intel assembler can be applied to semantics obtained
 from translating, say, ARM assembler. Moreover, as more optimizations are added,
-all front-ends benefit from the simpler intermediate representation.
+all frontends benefit from the simpler intermediate representation.
 
 = Papers =
 
