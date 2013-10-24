@@ -20,12 +20,6 @@ of the optional demo applications:
 
 Building the Application
 
-The first build step only needs to be performed if the sources are checked out
-from the version control system. In this case, change to the the main directory
-of the sources and run the following command:
-
-autoreconf -i
-
 After this or as a first step if the source archieve is used, the sources need
 to be configured; the following command uses the default build settings that
 compile the x86 decoder with semantic translation:
@@ -47,3 +41,12 @@ make install
 build and install the respective frontend. The demo applications and libraries
 are built but not installed by default; see "./configure --help" for information
 on how to change this.
+
+== Building from Sources ==
+
+If the sources are checked out
+from the version control system, the configure script has to be generated using the following command:
+
+autoreconf -i
+
+Then follow the instructions above.
