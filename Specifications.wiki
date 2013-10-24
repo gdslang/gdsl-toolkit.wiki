@@ -1,0 +1,17 @@
+
+
+=== Supported Architectures ===
+
+Currently, there are decoder specifications for the following architectures:
+
+  * Intel x86: The decoder handles all 893 Intel instructions. It correctly distinguishes intermingled mandatory prefixes. 
+
+  * Atmel AVR 8-bit: A full decoder is available.
+
+  * Texas Instruments MSP 430: An initial version is available.
+
+If you are interested in addressing other platforms, you should find the GDSL
+language to be suitable to conveniently express any instruction set format. If
+you do not think so, please let us know so that we can improve the language.
+
+== Intel x86 ==
