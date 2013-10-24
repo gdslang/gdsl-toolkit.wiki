@@ -41,7 +41,8 @@ The following libraries are included:
 || [LibReadhex libreadhex] || A library that facilitates the reading of formatted input ||
 || [LibMemstream libmemstream] || The POSIX memstream library for BSD (http://piumarta.com/software/memstream) ||
 || [LibGdwrap libgdwrap] || A legacy GDSL interface wrapper library ||
-|| [LibRReil librreil] || C data structures that represent the RReil intermediate language ||
+|| [LibGdslMultiplex libgdsl-multiplex] || A C library allowing an application to dynamically load GDSL decoders and semantic translators at runtime ||
+|| [LibRReil librreil] || A C library containing data structures and functions for the RReil intermediate language ||
 || [LibJRReil libjrreil] || A GDSL RReil Java library; this library allows Java programs to translate machine code into RReil using the GDSL specifications ||
 || [LibX86 libx86] || A C library that eases the interfacing between that GDSL X86 decoder and user applications ||
 || [LibTester libx86-tester] || A library that forms the core of the [X86TestRunner x86-test-runner] tool ||
