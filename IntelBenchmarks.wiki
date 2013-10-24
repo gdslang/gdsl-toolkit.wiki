@@ -9,7 +9,7 @@ The following benchmarks show the x86 decoder performance using different GDSL c
 || all w/o fixed records  ||  37k  ||  605kb  ||  9.9s  ||  388kb  ||  3.7s  ||  4.6kb  ||  10.9kb || [http://code.google.com/p/gdsl-toolkit/source/browse/decoders/no-fixed-records/gdsl.c?repo=wiki source] [http://code.google.com/p/gdsl-toolkit/source/browse/decoders/no-fixed-records/gdsl.h?repo=wiki header] ||
 || all w/o fixed records and w/o type refinement  ||  42k  ||  945kb  ||  11.4s  ||  764kb  ||  3.8s  ||  5.3kb  ||  14.4kb || [http://code.google.com/p/gdsl-toolkit/source/browse/decoders/no-fixed-records-no-refinement/gdsl.c?repo=wiki source] [http://code.google.com/p/gdsl-toolkit/source/browse/decoders/no-fixed-records-no-refinement/gdsl.h?repo=wiki header] ||
 
-We compared the performance of GDSL decoder with Intel's XED decoder which is the [http://www2.in.tum.de/bib/kranz13gdslDetails.html fastes openly-available decoder for Intel x86]:
+We compared the performance of the GDSL decoder with Intel's XED decoder which is the [http://www2.in.tum.de/bib/kranz13gdslDetails.html fastes openly-available decoder for Intel x86]:
 
 || *Decoder* || *Decoding Errors* || *Time* || *Decodable Instruction Count* || *Exe Size* ||
 || XED 2.12 || 488 || 1.2s || 2667829 || 1344kb ||
