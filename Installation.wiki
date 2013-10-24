@@ -34,11 +34,15 @@ Other architectures can be chosen by passing the "--with-frontend=..." option to
 
 Finally,
 
+{{{
 make
+}}}
 
 and (optionally)
 
+{{{
 make install
+}}}
 
 build and install the respective frontend. The demo applications and libraries
 are built but not installed by default; see "./configure --help" for information
@@ -53,6 +57,8 @@ Building from sources requires the following tools to be on the current search P
 
 The configure script has to be generated using the following command:
 
+{{{
 autoreconf -i
+}}}
 
 Then follow the instructions above.
