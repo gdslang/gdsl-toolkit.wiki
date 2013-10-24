@@ -19,3 +19,4 @@
       * [DecoderCli decoder-cli]
       * [SemanticsCli semantics-cli]
       * [SemanticsCliDynamic semantics-cli-dynamic]
+      * [SemanticsCifCli semantics-cif-cli]
