@@ -17,7 +17,7 @@ of the optional demo applications:
 - A C compiler that supports the C11 standard
 - Libelf (http://www.mr511.de/software/) [>= version 0.152]
 - Automake and Git (only needed in order to work with the sources from the
-  version control system)
+version control system)
 
 Building the Application
 
