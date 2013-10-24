@@ -14,9 +14,9 @@ The C code can then be compiled to native code by a standard C compiler.
 
 == Specifications ==
 
-The specifications contain decoder and semantic translator implementations for
-different CPU architectures. The specifications use the GDSL programming
-language.
+The specifications directory contains decoder and semantic translator
+implementations for different CPU architectures. The specifications use the GDSL
+programming language. Available specifications are listed [Specifications here].
 
 == Demo Applications ==
 
@@ -46,8 +46,8 @@ The following libraries are included:
 || [LibReadhex libreadhex] || A library that facilitates the reading of formatted input ||
 || [LibMemstream libmemstream] || The POSIX memstream library for BSD (http://piumarta.com/software/memstream) ||
 || [LibGdwrap libgdwrap] || A legacy GDSL interface wrapper library ||
-|| [LibRReil librreil] || The RReil C library ||
-|| [LibJRReil libjrreil] || The GDSL RReil Java library; this library allows Java programs to translate machine code into RReil using the GDSL specifications ||
+|| [LibRReil librreil] || C data structures that represent the RReil intermediate language ||
+|| [LibJRReil libjrreil] || A GDSL RReil Java library; this library allows Java programs to translate machine code into RReil using the GDSL specifications ||
 || [LibX86 libx86] || A C library that eases the interfacing between that GDSL X86 decoder and user applications ||
 || [LibTester libx86-tester] || A library that forms the core of the [X86TestRunner x86-test-runner] tool ||
 || [LibGenerator libx86-generator] || A simple X86 instruction generator ||
