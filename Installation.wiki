@@ -28,7 +28,7 @@ compile the x86 decoder with semantic translation:
 Other architectures can be chosen by passing the "--with-frontend=..." option to
 "./configure". For an overview of all available frontends and other options run
 "./configure --help". Details about the various tools and libraries can be found
-[Toolkit here].
+[LibDemos here].
 
 Finally,
 

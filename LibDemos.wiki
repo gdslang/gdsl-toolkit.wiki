@@ -1,4 +1,4 @@
-= GDSL Toolkit =
+= GDSL Toolkit Structure =
 
 The GDSL toolkit consist of multiple parts:
 
@@ -7,16 +7,11 @@ The GDSL toolkit consist of multiple parts:
   * Demo applications
   * Libraries
 
-== GDSL Compiler ==
-
-The GDSL compiler is writting in SML and compiles the GDSL sources to C code.
-The C code can then be compiled to native code by a standard C compiler.
-
-== Specifications ==
-
-The specifications directory contains decoder and semantic translator
-implementations for different CPU architectures. The specifications use the GDSL
-programming language. Available specifications are listed [Specifications here].
+When compiling the toolkit one specific decoder and semantic translator is
+generated. Depending on the host environment a range of demo applications and
+libraries are built. While is the decoder is always installed when issuing a
+"make install", installing the demos and libraries is optional. Note that the
+compiler itself is currently not installed.
 
 == Demo Applications ==
 
