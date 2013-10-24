@@ -1,1 +1,7 @@
-= decoder-cli =
+= Name =
+
+decoder-cli - command line tool that invokes a GDSL decoder
+
+= Synopsis =
+
+*decoder-cli* [-m] [-d]
