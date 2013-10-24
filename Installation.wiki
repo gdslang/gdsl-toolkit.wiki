@@ -45,7 +45,7 @@ make install
 }}}
 
 build and install the respective frontend. The demo applications and libraries
-are built but not installed by default; see "./configure --help" for information
+are built but not installed by default; see {{{./configure --help}}} for information
 on how to change this.
 
 = Building from Sources =
