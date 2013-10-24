@@ -52,7 +52,3 @@ The following libraries are included:
 || [LibTester libx86-tester] || A library that forms the core of the [X86TestRunner x86-test-runner] tool ||
 || [LibGenerator libx86-generator] || A simple X86 instruction generator ||
 
-== Releases ==
-
-|| *Version* || *Date* || *URL* ||
-|| 0.9.0 || 23.10.2013 || http://wiki.gdsl-toolkit.googlecode.com/git/dist/gdsl-toolkit-0.9.0.tar.gz ||

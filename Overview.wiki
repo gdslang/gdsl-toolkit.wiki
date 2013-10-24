@@ -7,8 +7,8 @@ The toolkit generates frontends for the analysis of executable code. It is
 meant as a common platform to specify instruction decoders and translations into
 intermediate representations. It consists of a compiler from a domain specific
 language called GDSL to C (other target languages can be added) and several
-decoders and semantic translations. See [Specifications specifications] for a list of existing
-decoders and semantic translations.
+decoders and semantic translations. See the [Specifications specifications] for a list of existing
+decoders and semantic translations. The toolkit also contains a few demo [LibDemos applications and libraries].
 
 == Generic Decoder Specification Language (GDSL) ==
 
@@ -45,3 +45,8 @@ instruction manual (the version used is from May 2012):
   * PSLLDQ and PSLRDQ are specified with /7 and /3, respectively, but a general register is used afterwards; we assume the instructions are valid for the more general /r
 
   * multi-byte NOP instruction can only take {{{EAX}}} as argument
+
+== Releases ==
+
+|| *Version* || *Date* || *URL* ||
+|| 0.9.0 || 23.10.2013 || http://wiki.gdsl-toolkit.googlecode.com/git/dist/gdsl-toolkit-0.9.0.tar.gz ||
