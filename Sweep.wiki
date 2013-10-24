@@ -1,6 +1,6 @@
 = Name =
 
-sweep - decode and translate a file
+sweep - decode and translate a file and collect statistical data
 
 = Synopsis =
 
