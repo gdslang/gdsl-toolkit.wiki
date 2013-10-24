@@ -5,6 +5,7 @@ sweep - decode and translate a file
 = Synopsis =
 
 *sweep* file offset length
+
 *sweep* elf-file
 
 = Description =
