@@ -45,11 +45,3 @@ instruction manual (the version used is from May 2012):
   * PSLLDQ and PSLRDQ are specified with /7 and /3, respectively, but a general register is used afterwards; we assume the instructions are valid for the more general /r
 
   * multi-byte NOP instruction can only take {{{EAX}}} as argument
-
-
-= Details =
-
-Add your content here.  Format your content with:
-  * Text in *bold* or _italic_
-  * Headings, paragraphs, and lists
-  * Automatic links to other wiki pages
