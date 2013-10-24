@@ -51,7 +51,5 @@ all front-ends benefit from the simpler intermediate representation.
 = Papers =
 
 For more information on RReil, see our papers
-[http://www2.in.tum.de/bib/sepp11preciseDetails.html Precise Static Analysis of
-Binaries by Extracting Relational Information] and
-[http://www2.in.tum.de/bib/kranz13gdslDetails.html GDSL: A Universal Toolkit for
-Giving Semantics to Machine Language].
+[http://www2.in.tum.de/bib/sepp11preciseDetails.html Precise Static Analysis of Binaries by Extracting Relational Information] and
+[http://www2.in.tum.de/bib/kranz13gdslDetails.html GDSL: A Universal Toolkit for Giving Semantics to Machine Language].
