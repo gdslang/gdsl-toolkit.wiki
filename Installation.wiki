@@ -6,7 +6,7 @@ following steps need to be followed.
 The GDSL compiler and core libraries require the following software to be on the
 current search PATH:
 
-  * Standard ML of New Jersey interactive compiler [>= version 110.75]
+  * Standard ML of New Jersey interactive compiler (including ml-lpt) [>= version 110.75]
   * Make
   * A C compiler
 
