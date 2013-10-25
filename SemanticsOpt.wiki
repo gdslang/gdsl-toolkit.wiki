@@ -1,7 +1,7 @@
 = Name =
 
 semantics-opt - command line tool that invokes a GDSL decoder, semantic
-translator and optimizer
+translator, and optimizer
 
 = Synopsis =
 
