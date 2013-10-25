@@ -22,9 +22,11 @@ The following table contains such statistical data for the current
 specifications:
 
 || *Error* || *Rate* || *Description*
-|| No error || 50.8% || no error indicates a successful test ||
+|| no error || 50.8% || no error indicates a successful test ||
 || simulation error / unknown primitive || 34.2% || an error indicating the generation of an instruction for which semantics is not yet implemented ||
 || simulation error / undefined data || 6.5% || an error indicating that the RReil code stores an undefined value to memory; this does not necessarily imply an error in the semantics ||
 || execution error / mapping error || 1.0% || the instruction test was aborted since the instruction tries to access a memory address that can't be accessed ||
 || execution error / signal or crash || 12.4% || the execution of the instruction to be tested led to an exception; this either indicates insufficient privileges or an invalid semantics ||
+|| tbgen errror || 1.1% || this error indicates that the given instruction uses operand types not supported by the test software ||
+|| comparison errors || 0.01% || this error is caused by a effect comparison mismatch and therefore strongly indicates a wrong decoder or semantic translation ||
 
