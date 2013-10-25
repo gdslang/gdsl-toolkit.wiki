@@ -14,6 +14,17 @@ simulator.
 By now (25.10.2013) we fixed about 70 bugs found using the *x86-test-runner*.
 Besides helping the programmer to find bugs, the approach can also be used to
 collect statistical data. For this, a similar tool (*x86-test-stats-runner*) is
-available that allows evaluate the current development status. The tool runs a
-large number (here: 1 million) test cases and displays statistics on the number
-of errors reported.
+available that allows to evaluate the current development status. The tool runs
+a large number (here: 1 million) test cases and displays statistics on the
+number of errors reported.
+
+The following table contains such statistical data for the current
+specifications:
+
+|| *Error* || *Rate* || *Description*
+|| No error || 50.8% || no error indicates a successful test ||
+|| simulation error / unknown primitive || 34.2% || an error indicating the generation of an instruction for which semantics is not yet implemented ||
+|| simulation error / undefined data || 6.5% || an error indicating that the RReil code stores an undefined value to memory; this does not necessarily imply an error in the semantics ||
+|| execution error / mapping error || 1.0% || the instruction test was aborted since the instruction tries to access a memory address that can't be accessed ||
+|| execution error / signal or crash || 12.4% || the execution of the instruction to be tested led to an exception; this either indicates insufficient privileges or an invalid semantics ||
+
