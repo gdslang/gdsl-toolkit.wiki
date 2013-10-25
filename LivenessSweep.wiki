@@ -24,9 +24,10 @@ table format.
 = Command Line Options =
 
 || *Option* || *Description* ||
-|| --elf || Assume ELF as input file format ||
-|| --offset offset || Use _offset_ as byte offset into the input files ||
-|| --children || Use an enhanced liveness analysis which calculates the set of initially live variables of a basic block from the succeeding block(s) ||
-|| --single || Restrict the liveness analysis to single instruction (instead of basic blocks) ||
-|| --cleanup || Perform a cleanup optimization on the RReil code that removes some trivially useless statements ||
-|| --latex || ... ||
+|| --elf || assume ELF as input file format ||
+|| --offset offset || use _offset_ as byte offset into the input files ||
+|| --children || use an enhanced liveness analysis which calculates the set of initially live variables of a basic block from the succeeding block(s) ||
+|| --single || restrict the liveness analysis to single instruction (instead of basic blocks) ||
+|| --cleanup || perform a cleanup optimization on the RReil code that removes some trivially useless statements ||
+|| --latex || print the results using the latex table format ||
+|| --file _file_ || the path to a file to work with (the user is allowed to specify multiple files) ||
