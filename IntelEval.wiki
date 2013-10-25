@@ -28,4 +28,5 @@ specifications:
 || execution error / signal or crash || 12.4% || the execution of the instruction to be tested led to an exception; this either indicates insufficient privileges or an invalid semantics ||
 || tbgen errror || 1.1% || this error indicates that the given instruction uses operand types not supported by the test software ||
 || comparison error || 0.01% || this error is caused by a effect comparison mismatch and therefore strongly indicates a wrong decoder or semantic translation ||
+|| other errors || 0.49% ||  ||
 
