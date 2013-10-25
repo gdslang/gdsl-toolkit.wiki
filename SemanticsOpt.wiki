@@ -24,6 +24,7 @@ specify the extend to which the semantics of the code is preserved.
 || --offset _offset_ || use offset as byte offset into the input file ||
 || --length _length_ || decode _length_ many bytes ||
 || --preserve _level_ || use the semantics preservation level _level_; see below ||
+|| --file _file_ || the path to the file to work with ||
 
 = Preservation Levels =
 
