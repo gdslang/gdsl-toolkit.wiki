@@ -1,0 +1,19 @@
+= Validation Software =
+
+The decoder and semantic translator specifications for the Intel architecture
+are quite extensive. Therefore, we developed a debugging tool (the
+*x86-test-runner*) that eases the detection of programming errors. The tool uses
+an x86 instruction generator in order to generate test cases. The correct
+behaviour of the decoder and translator for these tests is then checked
+automatically by executing the generated instructions on an Intel processor and
+comparing the effects to the effects collected from the output of an RReil
+simulator.
+
+= Statistical Data =
+
+By now (25.10.2013) we fixed about 70 bugs found using the *x86-test-runner*.
+Besides helping the programmer to find bugs, the approach can also be used to
+collect statistical data. For this, a similar tool (*x86-test-stats-runner*) is
+available that allows evaluate the current development status. The tool runs a
+large number (here: 1 million) test cases and displays statistics on the number
+of errors reported.
