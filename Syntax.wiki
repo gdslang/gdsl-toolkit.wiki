@@ -1,5 +1,41 @@
 = Syntax of GDSL =
 
+Instruction decoders are written in GDSL, a "Generic Decoder Specification Language". GDSL is a functional language whose syntax resembles that of ML. In the following, we use the term _specification_ to denote an input GDSL program.
+
+== Compiling a Specification ==
+
+The GDSL compiler is invoked by calling `gdslc` with the set of files that make up the specification. File names usually end in `.ml`. The files of existing specifications reside in the `specifications` sub-directory. For instance, in order to compile the Atmel AVR decoder, one issues:
+
+{{{
+./gdslc specifications/basis/prelude.ml specifications/avr/avr.ml specifications/avr/avr-util.ml
+}}}
+
+This invocation generates a file called `gdsl.c` and `gdsl.h` which can be compiled to a C library that contains a function `obj_t gdsl_decode(state_t s,int_t config)` that implements the AVR instruction decoder. 
+
+_detail compiler arguments_
+
+== language basics ==
+
+_detail function declarations_
+
+== decoder declarations ==
+
+_detail patterns and decoder declarations_
+
+== data types ==
+
+_detail data type declarations, type synonyms_
+
+== state monad ==
+
+_present syntax for monads, the query and update primitives_
+
+
+
+
+
+
+
 The syntax of GDSL is presented in
 [http://www2.in.tum.de/bib/sepp12gdslDetails.html GDSL: A Generic Decoder Specification Language for Interpreting Machine Language] and
 [http://www2.in.tum.de/bib/kranz13gdslDetails.html GDSL: A Universal Toolkit for Giving Semantics to Machine Language].
