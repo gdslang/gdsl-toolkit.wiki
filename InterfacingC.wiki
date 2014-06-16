@@ -2,7 +2,7 @@
 
 = Interfacing to the Generated C Code =
 
-The input files passed to the GDSL compiler may contain `export` declarations that tell the compiler which functions to make publicly available in the emitted code. Beyond the user-exported functions, each emitted GDSL program contains a few function that comprises the run-time of a decoder. This section details this run-time and generically describes how a GDSL function can be called from C.
+The input files passed to the GDSL compiler may contain `export` declarations that tell the compiler which functions to make publicly available in the emitted code. Beyond the user-exported functions, each emitted GDSL program contains a few functions that comprise the run-time of a decoder. This section details this run-time and generically describes how a GDSL function can be called from C.
 
 == The Interface to the Run-Time ==
 
