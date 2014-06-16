@@ -1,1 +1,9 @@
 = Required API functions for Decoder/Translator modules =
+
+Decoder/Translator modules have to provide a defined API so that they can be
+load by the gdsl-multiplex library. The required functions are described in the
+following.
+
+== Decoder API ==
+
+
