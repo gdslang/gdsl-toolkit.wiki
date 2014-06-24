@@ -2,8 +2,21 @@
 
 Decoder/Translator modules have to provide a defined API so that they can be
 load by the gdsl-multiplex library. The required functions are described in the
-following.
+following. The return and argument types are given in a C-like syntax:
+
+{{{
+return-type function-name(argument-type, argument-type, ...)
+}}}
 
 == Decoder API ==
 
+This section describes the API for decoders.
 
+=== vector config-default() ===
+
+The config-default function returns a default configuration vector for the
+architecture. Each bit of this vector represents one configuration option. The
+default configuration can be used to decode binary code without
+architecture-specific configuration code.
+
+=== decode ===
