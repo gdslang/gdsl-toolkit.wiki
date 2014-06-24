@@ -2,7 +2,7 @@
 
 Decoder/Translator modules have to provide a defined API so that they can be
 load by the gdsl-multiplex library. The required functions are described in the
-following. The return and argument types are given in a C-like syntax:
+following. The signature is given in a C-like syntax:
 
 {{{
 type function-name(type argument, type argument, ...)
@@ -30,3 +30,14 @@ object.
 
 The insn-length function returns the length of an instruction in bytes. It
 expects the instruction as a parameter.
+
+=== int operands(instruction insn) ===
+
+The operands function determines the number of operands of an instruction. The
+respective instruction object is expected as a parameter.
+
+=== rope pretty(instruction insn) ===
+
+The pretty function converts an instruction to its string representation. The
+function returns a rope object since strings are represented as ropes in GDSL.
+The function expects the instruction object to convert as its only parameter.
