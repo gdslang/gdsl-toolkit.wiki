@@ -5,7 +5,7 @@ load by the gdsl-multiplex library. The required functions are described in the
 following. The signature is given in a C-like syntax:
 
 {{{
-type function-name(type argument, type argument, ...)
+type function_name(type argument, type argument, ...)
 }}}
 
 == Decoder API ==
@@ -36,8 +36,46 @@ expects the instruction as a parameter.
 The operands function determines the number of operands of an instruction. The
 respective instruction object is expected as a parameter.
 
+*Remark*: This function will become obsolete as soon as a generic machine
+instruction representation is devised.
+
 === rope pretty(instruction insn) ===
 
-The pretty function converts an instruction to its string representation. The
-function returns a rope object since strings are represented as ropes in GDSL.
-The function expects the instruction object to convert as its only parameter.
+The pretty function converts an instruction to its string representation. It
+returns a rope object since strings are represented as ropes in GDSL. The
+function expects the instruction object to convert as its only parameter.
+
+=== rope pretty-operand(instruction insn, int i) ===
+
+The pretty-operand function converts the i-th operand of an instruction to its
+string representation. It returns a rope object since strings are represented as
+ropes in GDSL. The function expects the instruction object and the index of the
+operand to convert (starting with zero) as its parameters.
+
+*Remark*: This function will become obsolete as soon as a generic machine
+instruction representation is devised.
+
+=== rope pretty-mnemonic(instruction insn) ===
+
+The pretty_mnemonic function returns the mnemonic of the instruction as a string
+rope. It returns a rope object since strings are represented as ropes in GDSL.
+The function expects the instruction object as its only parameter.
+
+*Remark*: This function will become obsolete as soon as a generic machine
+instruction representation is devised.
+
+=== int typeof-opnd(instruction insn, int i) ===
+
+The typeof-opnd function determines the type of the i-th operand of an
+instruction. The instruction and the index of the operand (starting with zero)
+are expected as parameters. Currently, the following operand types exist:
+
+|| *operand type*     || *mapped integer* ||
+|| Immediate          || 0                ||
+|| Register           || 1                ||
+|| Memory location    || 2                ||
+|| Linear expression  || 3                ||
+|| Flow operand       || 4                ||
+
+*Remark*: This function will become obsolete as soon as a generic machine
+instruction representation is devised.
