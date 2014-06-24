@@ -5,7 +5,7 @@ load by the gdsl-multiplex library. The required functions are described in the
 following. The return and argument types are given in a C-like syntax:
 
 {{{
-return-type function-name(argument-type, argument-type, ...)
+type function-name(type argument, type argument, ...)
 }}}
 
 == Decoder API ==
@@ -19,4 +19,14 @@ architecture. Each bit of this vector represents one configuration option. The
 default configuration can be used to decode binary code without
 architecture-specific configuration code.
 
-=== decode ===
+=== instruction decode(vector configuration) ===
+
+The decode function decodes one instruction read from the input stream. It
+expects the architecture configuration as a parameter; this parameter is a
+vector consisting of configuration options. The function returns the instruction
+object.
+
+=== int insn-length(instruction insn) ===
+
+The insn-length function returns the length of an instruction in bytes. It
+expects the instruction as a parameter.
