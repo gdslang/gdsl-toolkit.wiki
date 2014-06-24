@@ -2,7 +2,7 @@
 
 Decoder/Translator modules have to provide a defined API so that they can be
 load by the gdsl-multiplex library. The required functions are described in the
-following. The signature is given in a C-like syntax:
+following. The signature is given using a C-like syntax:
 
 {{{
 type function_name(type argument, type argument, ...)
@@ -67,8 +67,9 @@ instruction representation is devised.
 === int typeof-opnd(instruction insn, int i) ===
 
 The typeof-opnd function determines the type of the i-th operand of an
-instruction. The instruction and the index of the operand (starting with zero)
-are expected as parameters. Currently, the following operand types exist:
+instruction. The type is represented by an integer value. The instruction and
+the index of the operand (starting with zero) are expected as parameters.
+Currently, the following operand types exist:
 
 || *operand type*     || *mapped integer* ||
 || Immediate          || 0                ||
