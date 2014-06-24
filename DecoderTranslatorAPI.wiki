@@ -10,7 +10,7 @@ type function_name(type argument, type argument, ...)
 
 == Decoder API ==
 
-This section describes the API for decoders.
+This section describes the API of decoders.
 
 === vector config-default() ===
 
