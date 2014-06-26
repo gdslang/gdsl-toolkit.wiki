@@ -94,9 +94,9 @@ instruction as its only parameter.
 
 The translate-block-single function is similar to the translate function; it
 also translates one machine instruction into RReil. In contrast to the translate
-function, however, it accumulates the additional RReil statements in the global
-state instead of returning them. This way it can be integrated in the
-translation of a complete basic block.
+function it accumulates the additional RReil statements in the global state
+instead of returning them. This way it can be integrated in the translation of a
+complete basic block.
 
 === int_option relative-next(rreil stmts) ===
 
@@ -119,5 +119,5 @@ register that represents a machine register, into its string representation.
 
 === rope pretty-arch-exception(exception ex) ===
 
-The pretty-arch-id function converts an architecture specific exception into its
-string representation.
+The {{{pretty-arch-id}}} function converts an architecture specific exception
+into its string representation.
