@@ -80,3 +80,44 @@ Currently, the following operand types exist:
 
 *Remark*: This function will become obsolete as soon as a generic machine
 instruction representation is devised.
+
+== Translator API ==
+
+This section describes the API of semantic translators.
+
+=== rreil translate(instruction insn) ===
+
+The translate function translates a given instruction to RReil. It expects the
+instruction as its only parameter.
+
+=== rreil translate-block-single(instruction insn) ===
+
+The translate-block-single function is similar to the translate function; it
+also translates one machine instruction into RReil. In contrast to the translate
+function, however, it accumulates the additional RReil statements in the global
+state instead of returning them. This way it can be integrated in the
+translation of a complete basic block.
+
+=== int_option relative-next(rreil stmts) ===
+
+The relative-next function tries to determine the address(es) of the succeeding
+blocks relative to the value of the IP at the end of the block given as
+parameter. The function returns a record {a, b} that contains two int options
+representing up to two addresses. An int option may either cotain an integer
+value (IO_SOME v) or no value (IO_NONE). It is recommended for this function to
+make use of the function
+
+int_option relative-next-generic(boolean (is-sem-ip)(sem_id), rreil stmts)
+
+that determines the respective addresses given an additional function as
+parameter that helps to tell the IP register and other registers apart.
+
+=== rope pretty-arch-id(sem_id id) ===
+
+The pretty-arch-id function converts an architecture specific id, i.e. an RReil
+register that represents a machine register, into its string representation.
+
+=== rope pretty-arch-exception(exception ex) ===
+
+The pretty-arch-id function converts an architecture specific exception into its
+string representation.
