@@ -1,8 +1,8 @@
 = Required API functions for Decoder/Translator modules =
 
 Decoder/Translator modules have to provide a defined API so that they can be
-load by the gdsl-multiplex library. The required functions are described in the
-following. The signature is given using a C-like syntax:
+loaded by the {{{gdsl-multiplex}}} library. The required functions are described
+in the following. The signature is given using a C-like syntax:
 
 {{{
 type function_name(type argument, type argument, ...)
@@ -12,61 +12,61 @@ type function_name(type argument, type argument, ...)
 
 This section describes the API of decoders.
 
-=== vector config-default() ===
+=== {{{vector config-default()}}} ===
 
-The config-default function returns a default configuration vector for the
+The {{{config-default}}} function returns a default configuration vector for the
 architecture. Each bit of this vector represents one configuration option. The
 default configuration can be used to decode binary code without
 architecture-specific configuration code.
 
-=== instruction decode(vector configuration) ===
+=== {{{instruction decode(vector configuration)}}} ===
 
-The decode function decodes one instruction read from the input stream. It
+The {{{decode}}} function decodes one instruction read from the input stream. It
 expects the architecture configuration as a parameter; this parameter is a
 vector consisting of configuration options. The function returns the instruction
 object.
 
-=== int insn-length(instruction insn) ===
+=== {{{int insn-length(instruction insn)}}} ===
 
-The insn-length function returns the length of an instruction in bytes. It
+The {{{insn-length}}} function returns the length of an instruction in bytes. It
 expects the instruction as a parameter.
 
-=== int operands(instruction insn) ===
+=== {{{int operands(instruction insn)}}} ===
 
-The operands function determines the number of operands of an instruction. The
-respective instruction object is expected as a parameter.
+The {{{operands}}} function determines the number of operands of an instruction.
+The respective instruction object is expected as a parameter.
 
 *Remark*: This function will become obsolete as soon as a generic machine
 instruction representation is devised.
 
-=== rope pretty(instruction insn) ===
+=== {{{rope pretty(instruction insn)}}} ===
 
-The pretty function converts an instruction to its string representation. It
-returns a rope object since strings are represented as ropes in GDSL. The
+The {{{pretty}}} function converts an instruction to its string representation.
+It returns a rope object since strings are represented as ropes in GDSL. The
 function expects the instruction object to convert as its only parameter.
 
-=== rope pretty-operand(instruction insn, int i) ===
+=== {{{rope pretty-operand(instruction insn, int i)}}} ===
 
-The pretty-operand function converts the i-th operand of an instruction to its
-string representation. It returns a rope object since strings are represented as
-ropes in GDSL. The function expects the instruction object and the index of the
-operand to convert (starting with zero) as its parameters.
-
-*Remark*: This function will become obsolete as soon as a generic machine
-instruction representation is devised.
-
-=== rope pretty-mnemonic(instruction insn) ===
-
-The pretty_mnemonic function returns the mnemonic of the instruction as a string
-rope. It returns a rope object since strings are represented as ropes in GDSL.
-The function expects the instruction object as its only parameter.
+The {{{pretty-operand}}} function converts the i-th operand of an instruction to
+its string representation. It returns a rope object since strings are
+represented as ropes in GDSL. The function expects the instruction object and
+the index of the operand to convert (starting with zero) as its parameters.
 
 *Remark*: This function will become obsolete as soon as a generic machine
 instruction representation is devised.
 
-=== int typeof-opnd(instruction insn, int i) ===
+=== {{{rope pretty-mnemonic(instruction insn)}}} ===
 
-The typeof-opnd function determines the type of the i-th operand of an
+The {{{pretty_mnemonic}}} function returns the mnemonic of the instruction as a
+string rope. It returns a rope object since strings are represented as ropes in
+GDSL. The function expects the instruction object as its only parameter.
+
+*Remark*: This function will become obsolete as soon as a generic machine
+instruction representation is devised.
+
+=== {{{int typeof-opnd(instruction insn, int i)}}} ===
+
+The {{{typeof-opnd}}} function determines the type of the i-th operand of an
 instruction. The type is represented by an integer value. The instruction and
 the index of the operand (starting with zero) are expected as parameters.
 Currently, the following operand types exist:
@@ -85,39 +85,40 @@ instruction representation is devised.
 
 This section describes the API of semantic translators.
 
-=== rreil translate(instruction insn) ===
+=== {{{rreil translate(instruction insn)}}} ===
 
-The translate function translates a given instruction to RReil. It expects the
-instruction as its only parameter.
+The {{{translate}}} function translates a given instruction to RReil. It expects
+the instruction as its only parameter.
 
-=== rreil translate-block-single(instruction insn) ===
+=== {{{rreil translate-block-single(instruction insn)}}} ===
 
-The translate-block-single function is similar to the translate function; it
-also translates one machine instruction into RReil. In contrast to the translate
-function it accumulates the additional RReil statements in the global state
-instead of returning them. This way it can be integrated in the translation of a
-complete basic block.
+The {{{translate-block-single}}} function is similar to the {{{translate}}}
+function; it also translates one machine instruction into RReil. In contrast to
+the {{{translate}}} function it accumulates the additional RReil statements in
+the global state instead of returning them. This way it can be integrated in the
+translation of a entire basic block.
 
-=== int_option relative-next(rreil stmts) ===
+=== {{{int_option relative-next(rreil stmts)}}} ===
 
-The relative-next function tries to determine the address(es) of the succeeding
-blocks relative to the value of the IP at the end of the block given as
-parameter. The function returns a record {a, b} that contains two int options
+The {{{relative-next}}} function tries to determine the address(es) of the
+succeeding blocks relative to the value of the IP at the end of the block given
+as parameter. The function returns a record {a, b} that contains two int options
 representing up to two addresses. An int option may either cotain an integer
 value (IO_SOME v) or no value (IO_NONE). It is recommended for this function to
 make use of the function
 
-int_option relative-next-generic(boolean (is-sem-ip)(sem_id), rreil stmts)
+{{{int_option relative-next-generic(boolean (is-sem-ip)(sem_id), rreil stmts)}}}
 
 that determines the respective addresses given an additional function as
 parameter that helps to tell the IP register and other registers apart.
 
-=== rope pretty-arch-id(sem_id id) ===
+=== {{{rope pretty-arch-id(sem_id id)}}} ===
 
-The pretty-arch-id function converts an architecture specific id, i.e. an RReil
-register that represents a machine register, into its string representation.
+The {{{pretty-arch-id}}} function converts an architecture specific id, i.e. an
+RReil register that represents a machine register, into its string
+representation.
 
-=== rope pretty-arch-exception(exception ex) ===
+=== {{{rope pretty-arch-exception(exception ex)}}} ===
 
 The {{{pretty-arch-id}}} function converts an architecture specific exception
 into its string representation.
