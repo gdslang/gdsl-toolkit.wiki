@@ -1,4 +1,4 @@
-= Required API functions for Decoder/Translator modules =
+= Required API functions and data types for Decoder/Translator modules =
 
 Decoder/Translator modules have to provide a defined API so that they can be
 loaded by the {{{gdsl-multiplex}}} library. The required functions are described
@@ -8,7 +8,7 @@ in the following. The signature is given using a C-like syntax:
 type function_name(type argument, type argument, ...)
 }}}
 
-== Decoder API ==
+== Decoder API: Functions ==
 
 This section describes the API of decoders.
 
@@ -26,10 +26,20 @@ expects the architecture configuration as a parameter; this parameter is a
 vector consisting of configuration options. The function returns the instruction
 object.
 
+=== {{{asm-insn generalize(instruction insn)}}} ===
+
+The {{{generalize}}} function turns an instruction into a generic representation
+common to all decoders. This instruction representation allows for a
+architecture-independent processing of assembly instructions. The function
+expects the instruction to be transformed as its only parameter.
+
 === {{{int insn-length(instruction insn)}}} ===
 
 The {{{insn-length}}} function returns the length of an instruction in bytes. It
 expects the instruction as a parameter.
+
+*Remark*: This function will become obsolete as soon as a generic machine
+instruction representation is devised.
 
 === {{{int operands(instruction insn)}}} ===
 
@@ -81,6 +91,28 @@ Currently, the following operand types exist:
 *Remark*: This function will become obsolete as soon as a generic machine
 instruction representation is devised.
 
+== Decoder API: Data Types ==
+
+Some data types need to be defined by decoders using predetermined names since
+they are referenced by other modules. The following describes all such data
+types.
+
+=== {{{insndata}}} ===
+
+The {{{insndata}}} data type is the GDSL type of a machine-specific instruction.
+
+=== {{{decoder-configuration}}} ===
+
+The {{{decoder-configuration}}} data type is the GDSL type used for the
+configuration vector of the decoder. This data type needs to be an alias for a
+vector of a specific length. For example, the following definition defines the
+{{{decoder-configuration} type for an architecture that requires two
+configuration options:
+
+{{{
+type decoder-configuration = |2|
+}}}
+
 == Translator API ==
 
 This section describes the API of semantic translators.
@@ -114,9 +146,9 @@ parameter that helps to tell the IP register and other registers apart.
 
 === {{{rope pretty-arch-id(sem_id id)}}} ===
 
-The {{{pretty-arch-id}}} function converts an architecture specific id, i.e. an
-RReil register that represents a machine register, into its string
-representation.
+The {{{pretty-arch-id}}} function converts an architecture specific semantics
+id, i.e. an RReil register that represents (some part of) a machine register,
+into its string representation.
 
 === {{{rope pretty-arch-exception(exception ex)}}} ===
 
