@@ -94,7 +94,8 @@ types.
 
 === {{{insndata}}} ===
 
-The {{{insndata}}} data type is the GDSL type of a machine-specific instruction.
+The {{{insndata}}} data type is the GDSL type of a machine-specific
+instructions.
 
 === {{{decoder-configuration}}} ===
 
@@ -110,7 +111,7 @@ type decoder-configuration = |2|
 
 == Translator API: Functions ==
 
-This section describes the API of semantic translators.
+This section describes the API functions of semantic translators.
 
 === {{{rreil translate(instruction insn)}}} ===
 
