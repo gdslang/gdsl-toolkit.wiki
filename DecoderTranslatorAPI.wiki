@@ -10,7 +10,7 @@ type function_name(type argument, type argument, ...)
 
 == Decoder API: Functions ==
 
-This section describes the API of decoders.
+This section describes the API functions of decoders.
 
 === {{{vector config-default()}}} ===
 
@@ -38,16 +38,14 @@ expects the instruction to be transformed as its only parameter.
 The {{{insn-length}}} function returns the length of an instruction in bytes. It
 expects the instruction as a parameter.
 
-*Remark*: This function will become obsolete as soon as a generic machine
-instruction representation is devised.
+*Remark*: This function is obsolete and no longer needed.
 
 === {{{int operands(instruction insn)}}} ===
 
 The {{{operands}}} function determines the number of operands of an instruction.
 The respective instruction object is expected as a parameter.
 
-*Remark*: This function will become obsolete as soon as a generic machine
-instruction representation is devised.
+*Remark*: This function is obsolete and no longer needed.
 
 === {{{rope pretty(instruction insn)}}} ===
 
@@ -62,8 +60,7 @@ its string representation. It returns a rope object since strings are
 represented as ropes in GDSL. The function expects the instruction object and
 the index of the operand to convert (starting with zero) as its parameters.
 
-*Remark*: This function will become obsolete as soon as a generic machine
-instruction representation is devised.
+*Remark*: This function is obsolete and no longer needed.
 
 === {{{rope pretty-mnemonic(instruction insn)}}} ===
 
@@ -71,8 +68,7 @@ The {{{pretty_mnemonic}}} function returns the mnemonic of the instruction as a
 string rope. It returns a rope object since strings are represented as ropes in
 GDSL. The function expects the instruction object as its only parameter.
 
-*Remark*: This function will become obsolete as soon as a generic machine
-instruction representation is devised.
+*Remark*: This function is obsolete and no longer needed.
 
 === {{{int typeof-opnd(instruction insn, int i)}}} ===
 
@@ -88,8 +84,7 @@ Currently, the following operand types exist:
 || Linear expression  || 3                ||
 || Flow operand       || 4                ||
 
-*Remark*: This function will become obsolete as soon as a generic machine
-instruction representation is devised.
+*Remark*: This function is obsolete and no longer needed.
 
 == Decoder API: Data Types ==
 
@@ -106,14 +101,14 @@ The {{{insndata}}} data type is the GDSL type of a machine-specific instruction.
 The {{{decoder-configuration}}} data type is the GDSL type used for the
 configuration vector of the decoder. This data type needs to be an alias for a
 vector of a specific length. For example, the following definition defines the
-{{{decoder-configuration} type for an architecture that requires two
+{{{decoder-configuration}}} type for an architecture that requires two
 configuration options:
 
 {{{
 type decoder-configuration = |2|
 }}}
 
-== Translator API ==
+== Translator API: Functions ==
 
 This section describes the API of semantic translators.
 
