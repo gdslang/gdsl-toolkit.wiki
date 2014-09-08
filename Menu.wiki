@@ -2,6 +2,9 @@
 
   * [Overview]
   * [Installation]
+    * [Unix]
+    * [Windows]
+    * [Developers]
   * GDSL
     * [Syntax]
     * [TypeInference Type Inference]
