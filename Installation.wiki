@@ -1,52 +1,67 @@
-In order to build the GDSL toolkit with its demo applications and libraries the
-following steps need to be followed.
+= Installation =
 
-= Dependencies =
+This page gives a quick tutorial on how to install the GDSL toolkit, based on your requirements:
 
-The GDSL compiler and core libraries require the following software to be on the
-current search PATH:
+  * [Installation#Installation_on_Unix Unix] (gcc or clang on Linux and MacOS)
+  * [Installation#Installation_on_ Windows Windows](Visual C)
+  * [Installation#Custom_Installation Custom Installation] for more specific needs
 
-  * Standard ML of New Jersey interactive compiler (including ml-lpt) [>= version 110.75]
-  * Make
-  * A C compiler
+== Installation on Unix ==
 
-Furthermore, the following software packages and features are required by some
-of the optional demo applications:
+You need a working SML compiler/interpreter. We have tested SML/NJ and MLton. We recommend the latter which can be installed as follows:
 
-  * GNU C library extensions
-  * A C compiler that supports the C11 standard, e.g. a recent GCC
-  * Libelf (http://www.mr511.de/software/) [>= version 0.152]
+  * for Ubuntu: `apt-get install mlton`
+  * MacOS:
+    * install the [http://sourceforge.net/projects/mlton/files/mlton/20130715/mlton-20130715-1.amd64-darwin.gmp-macports.tgz MLton binary pakage]
+    * install the dynamic library version of the GNU Multi-Precision Arithmetic library (GMP), either using [https://www.macports.org MacPorts] or using any other method an putting a link from `/opt/local/lib/libgmp.10.dylib` to wherever this library is installed (e.g. `/sw/lib/gmp5/libgmp.10.dylib` when using [http://finkproject.org fink])
+ 
+Now download the GDSL toolkit [http://wiki.gdsl-toolkit.googlecode.com/git/dist/ here].
 
-= Building the Application =
+  * unpack the `.tgz` file using `tar xzf gdsl-toolkit-x.x.x.tgz`, creating a sub-directory `gdsl-toolkit`
+  * in this subdirectory, invoke `./configure`
+  * do a `make` and (as root) `make install`
 
-As a first step, the sources need to be configured; the following command uses
-the default build settings that compile the x86 decoder with semantic
-translation:
+See the QuickStart page on how to test the resulting decoder.
 
-{{{
-./configure
-}}}
+== Installation on Windows ==
 
-Other architectures can be chosen by passing the {{{--with-frontend=...}}}
-option to {{{./configure}}}. For an overview of all available frontends and
-other options run {{{./configure --help}}}. Details about the various tools and
-libraries can be found [LibDemos here].
+In order to use the toolkit on Windows, you need a working MLton compiler which, in turn, requires the installation of `MinGW`, a Unix environment for Windows.
 
-Finally,
+
+Now download the GDSL toolkit [http://wiki.gdsl-toolkit.googlecode.com/git/dist/ here].
+
+  * unpack the `.tgz` file using `tar xzf gdsl-toolkit-x.x.x.tgz`, creating a sub-directory `gdsl-toolkit`
+  * in this subdirectory, invoke `./configure`
+  * do a `make` and (as root) `make install`
+
+See the QuickStart page on how to test the resulting decoder.
+
+
+== Custom Installation ==
+
+This section details how to adjust the build process by specifying what to build and where to install. These instructions apply to the `./configure`-based installation only.
+
+The toolkit can be compiled in a directory separate from the source directory. In order to do this, call `path/configure` in the directory where the build should happen. Here `path` is the path to the configure script.
+
+The most important options of the configure script are as follows:
+
+  * `--prefix=path`: installs the toolkit in `path` rather than in `/usr/local`
+
+  * {{{--with-frontend=...}}}: only builds the given decoders, default is the special value `all`. In order to see the list of available decoders, pass a dummy string to this option.
+
+As before, the toolkit is built using
 
 {{{
 make
 }}}
 
-and (optionally)
+and (optionally) installed using
 
 {{{
 make install
 }}}
 
-build and install the respective frontend. The demo applications and libraries
-are built but not installed by default; see {{{./configure --help}}} for
-information on how to change this.
+See {{{./configure --help}}} for more options.
 
 = Building from Repository Sources =
 
