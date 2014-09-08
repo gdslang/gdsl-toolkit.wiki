@@ -12,7 +12,7 @@ gcc -DWITHMAIN gdsl-x86-rreil.c -o gdsl_x86_rreil_demo
 
 Indeed, all decoders have been compiled this way, giving you a simple way of testing them.
 
-One way to run these demo programs is by entering bytes in hexadecimal on the command line. For instance, entering
+One way to run these demo programs is by entering bytes in hexadecimal on the command line. For instance, the bytes `04 20 c3` can be entered as follows (use `F3` instead of `^D` on Windows):
 
 {{{
 ./gdsl_x86_rreil_demo
@@ -20,7 +20,7 @@ One way to run these demo programs is by entering bytes in hexadecimal on the co
 ^D
 }}}
 
-results in the following output:
+This results in the following output:
 
 {{{
 ADD AL, 32 
