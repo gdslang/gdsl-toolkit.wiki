@@ -4,7 +4,7 @@
 
 Install the GDSL toolkit by following the [Installation] instructions for your platform (you don't need to install the toolkit, i.e. you may skip `make install`).
 
-In the source directory, you now have a `.c` and `.h` file with the name `gdsl-`_arch_ and `gdsl-`_arch_`-rreil`. The former contain just the decoder, the latter include the decoder and a semantic translation into [RReil]. Each C file contains a demo /main/ function that can be compiled by defining the Macro `WITHMAIN` on the command line. For instance, a running x86 decoder can be obtained by issuing
+In the source directory, you now have a `.c` and `.h` file with the name `gdsl-`_arch_ and `gdsl-`_arch_`-rreil`. The former contain just the decoder, the latter include the decoder and a semantic translation into [RReil]. Each C file contains a demo /main/ function that can be compiled by defining the Macro `WITHMAIN` on the command line. For instance, a running x86 decoder can be obtained by compiling the `.c` file as follows:
 
 {{{
 gcc -DWITHMAIN gdsl-x86-rreil.c -o gdsl_x86_rreil_demo
