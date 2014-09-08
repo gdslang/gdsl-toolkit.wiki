@@ -1,0 +1,65 @@
+#summary Getting a decoder quickly.
+
+= Quick Start =
+
+Install the GDSL toolkit by following the [Installation] instructions for your platform (you don't need to install the toolkit, i.e. you may skip `make install`).
+
+In the source directory, you now have a `.c` and `.h` file with the name `gdsl-_arch_` and `gdsl-_arch_-rreil`. The former contain just the decoder, the latter include the decoder and a semantic translation into [RReil]. Each C file contains a demo /main/ function that can be compiled by defining the Macro `WITHMAIN` on the command line. For instance, a running x86 decoder can be obtained by issuing
+
+{{{
+gcc -DWITHMAIN gdsl-x86-rreil.c -o gdsl_x86_rreil_demo
+}}}
+
+Indeed, all decoders have been compiled this way, giving you a simple way of testing them.
+
+One way to run these demo programs is by entering bytes in hexadecimal on the command line. For instance, entering
+
+{{{
+./gdsl_x86_rreil_demo
+04 20 c3
+^D
+}}}
+
+results in the following output:
+
+{{{
+ADD AL, 32 
+RET 
+heap: no: 2 mem: 1736 max: 1064
+}}}
+
+The semantics of this statement can be printed by providing the `--trans` option:
+
+{{{
+./gdsl_x86_rreil_demo
+04 20 c3
+^D
+}}}
+
+The abbreviated output looks as follows:
+
+{{{
+IP =:32 (IP + 2)
+T0 =:8 (A + 32)
+...
+A =:8 T0
+IP =:32 (IP + 1)
+T1 =:64 zx[32->64]SP
+T0 =:32 *[64->32](SS_Base + T1)
+SP =:32 (SP + 4)
+goto [RET] [16]T0
+
+heap: no: 1 mem: 243872 max: 243872
+}}}
+
+Note that instead of manually entering bytes, you can pipe them from your OS tools. For example, the disassembly of your local `emacs` binary can be shown as follows:
+
+  * Linux: 
+  * Mac OS: {{{otool -t `which emacs` | sed -n "s/^[0-9a-f]* \(.*\)/\1/p" | ./gdsl_x86_rreil_demo --mode64 | less}}}
+
+The second way of providing input to the demo tools is to pass a file name. The contents of the file is then used as the input blob (hence, the file must contain the bytes of the `.text` section, the demo tools will not read ELF or other object file formats).
+
+The tools provide a common set of options and possibly additional decoder-specific options. You can pass `--help` to the tool for a set of supported options. In particular, you might find these useful:
+
+  * `--start=addr`: Start disassembling at the given address.
+  * `--base=addr`: Assume that the first byte of the input corresponds to address `addr` which must be a hex number `0xABCD` or a decimal number. If this option is given, print the addresses in front of each instruction. Passing `--base=0` is a way of printing the addresses without re-interpreting addresses.
