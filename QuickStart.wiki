@@ -61,5 +61,5 @@ The second way of providing input to the demo tools is to pass a file name. The 
 
 The tools provide a common set of options and possibly additional decoder-specific options. You can pass `--help` to the tool for a set of supported options. In particular, you might find these useful:
 
-  * `--start=addr`: Start disassembling at the given address.
-  * `--base=addr`: Assume that the first byte of the input corresponds to address `addr` which must be a hex number `0xABCD` or a decimal number. If this option is given, print the addresses in front of each instruction. Passing `--base=0` is a way of printing the addresses without re-interpreting addresses.
+  * `--start=addr`: Start disassembling at the given address `addr` which must be a hex number `0xABCD` or a decimal number.
+  * `--base=addr`: Assume that the first byte of the input corresponds to address. If this option is given, print the addresses in front of each instruction. Passing `--base=0` is a way of printing the addresses without re-interpreting addresses.
