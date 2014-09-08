@@ -31,7 +31,7 @@ heap: no: 2 mem: 1736 max: 1064
 The semantics of this statement can be printed by providing the `--trans` option:
 
 {{{
-./gdsl_x86_rreil_demo
+./gdsl_x86_rreil_demo --trans
 04 20 c3
 ^D
 }}}
