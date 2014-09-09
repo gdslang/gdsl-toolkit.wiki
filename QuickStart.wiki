@@ -10,9 +10,9 @@ In the source directory, you now have a `.c` and `.h` file with the name `gdsl-`
 gcc -DWITHMAIN gdsl-x86-rreil.c -o gdsl_x86_rreil_demo
 }}}
 
-The executables take various command line arguments (try `./gdsl_x86_demo --help` resp. `gdsl-x86-demo.exe --help`) to give you a simple way of testing them.
+The executables take various command line arguments (try `./gdsl_x86_rreil_demo --help` resp. `gdsl-x86-rreil-demo.exe --help`) to give you a simple way of testing them.
 
-One way to run these demo programs is by entering bytes in hexadecimal on the command line. For instance, the bytes `04 20 c3` can be entered as follows (use `gdsl-x86-rreil-demo.exe` and `^Z` instead of `./gdsl_x86_rreil_demo` and `^D` on Windows):
+One way to run these demo programs is by entering bytes in hexadecimal on the command line. For instance, the bytes `04 20 c3` can be entered as follows (on Windows use `gdsl-x86-rreil-demo.exe` and `^Z` instead of `./gdsl_x86_rreil_demo` and `^D`):
 
 {{{
 ./gdsl_x86_rreil_demo
