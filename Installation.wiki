@@ -17,7 +17,7 @@ You need a working SML compiler/interpreter. We have tested SML/NJ and MLton. We
  
 Now download the GDSL toolkit [http://wiki.gdsl-toolkit.googlecode.com/git/dist/ here].
 
-  * unpack the `.tgz` file using `tar xzf gdsl-toolkit-x.x.x.tgz`, creating a sub-directory `gdsl-toolkit`
+  * unpack the `.tgz` file using `tar xzf gdsl-toolkit-x.x.x.tgz`, creating a sub-directory `gdsl-toolkit-x.x.x`
   * in this subdirectory, invoke `./configure`
   * do a `make` and (as root) `make install`
 
@@ -25,14 +25,14 @@ See the QuickStart page on how to test the resulting decoder.
 
 == Installation on Windows ==
 
-In order to use the toolkit on Windows, you need a working MLton compiler which, in turn, requires the installation of `MinGW`, a Unix environment for Windows.
+The decoders can be built on Windows using a pre-build executable of the GDSL compiler. 
 
 
-Now download the GDSL toolkit [http://wiki.gdsl-toolkit.googlecode.com/git/dist/ here].
+Download the GDSL toolkit for *Windows* [http://wiki.gdsl-toolkit.googlecode.com/git/dist/ here].
 
-  * unpack the `.tgz` file using `tar xzf gdsl-toolkit-x.x.x.tgz`, creating a sub-directory `gdsl-toolkit`
-  * in this subdirectory, invoke `./configure`
-  * do a `make` and (as root) `make install`
+  * unpack the `.tgz` file using WinZip or some other extraction tool that can handle `tgz` files, creating a sub-directory `gdsl-toolkit-x.x.x`
+  * in this subdirectory, invoke `build.bat`, you can do this in the File Explorer by double clicking the file
+  * open `cmd.exe`, change to the GDSL directory and run one of the decoders
 
 See the QuickStart page on how to test the resulting decoder.
 
