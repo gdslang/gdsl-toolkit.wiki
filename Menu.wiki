@@ -3,7 +3,7 @@
   * [Overview]
   * [QuickStart]
   * [Installation]
-  * GDSL
+  * [GDSL]
     * [Syntax]
     * [TypeInference Type Inference]
     * [InterfacingC Interfacing to C]
