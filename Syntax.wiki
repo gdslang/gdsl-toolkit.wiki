@@ -216,8 +216,8 @@ Here, the function `isFive` is passed the internal state (and integer which is 5
 The base types of GDSL are integers, strings, and bit-vectors of fixed size. Their operations are as follows:
 
   * Integers literals are decimal digits or hexadecimal numbers written
-    '0xABCD'. Operations are '+', '-', '*', '\/z' (division with rounding
-    towards zero), '\/m' (towards minus infinity), '\/p' (towards plus
+    '0xABCD'. Operations are '+', '-', '*', {{{/z}}} (division with rounding
+    towards zero), {{{/m}}} (towards minus infinity), {{{/p}}} (towards plus
     infinity) and the relational tests '<', '<=', '==', '>=', '>'.
 
   * String constants `"I am a string"` can be concatenated using the infix
