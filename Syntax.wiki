@@ -215,26 +215,11 @@ Here, the function `isFive` is passed the internal state (and integer which is 5
 
 The base types of GDSL are integers, strings, and bit-vectors of fixed size. Their operations are as follows:
 
-  * Integers literals are decimal digits or hexadecimal numbers written
-    '0xABCD'. Operations are '+', '-', '*', {{{/z}}} (division with rounding
-    towards zero), {{{/m}}} (towards minus infinity), {{{/p}}} (towards plus
-    infinity) and the relational tests '<', '<=', '==', '>=', '>'.
+  * Integers literals are decimal digits or hexadecimal numbers written `0xABCD`. Operations are `+`, `-`, `*`, `/z` (division with rounding towards zero), `/m` (towards minus infinity), `/p` (towards plus infinity) and the relational tests `<`, `<=`, `==`, `>=`, `>`.
 
-  * String constants `"I am a string"` can be concatenated using the infix
-    operator `+++`. Internally, strings are ropes, that is, a data structure
-    that represents a concatenation of strings as a tree of string literals.
-    When passing a string to a C function, a rope (GDSL string) can be
-    converted to a pointer to a NUL-terminated string using the function
-    `string-from-rope`. An integer can be turned into a string using
-    `show-int`.
+  * String constants `"I am a string"` can be concatenated using the infix operator `+++`. Internally, strings are ropes, that is, a data structure that represents a concatenation of strings as a tree of string literals. When passing a string to a C function, a rope (GDSL string) can be converted to a pointer to a NUL-terminated string using the function `string-from-rope`. An integer can be turned into a string using show-int`.
 
-  * Bit vectors literals are written '100100' and have a fixed size. Bit
-    vectors can be pattern matched in `case` statements using the bit patterns
-    shown earlier (without subdecoders). Two bit vectors can be concatenated
-    using the infix operator '^'. Two vectors of equal size can be combined
-    using the functions `and` and `or`. A vector can be negated using `not`.
-    Functions that take bit vectors can be polymorphic in the size of the bit
-    vectors.
+  * Bit vectors literals are written '100100' and have a fixed size. Bit vectors can be pattern matched in `case` statements using the bit patterns shown earlier (without subdecoders). Two bit vectors can be concatenated using the infix operator '^'. Two vectors of equal size can be combined using the functions `and` and `or`. A vector can be negated using `not`. Functions that take bit vectors can be polymorphic in the size of the bit vectors.
 
 Bit vectors of size one are used as Booleans. In particular, GDSL features the standard `if cond then expr1 else expr2` construct that is equivalent to the following `case`-statement:
 
@@ -248,13 +233,7 @@ end
 More complex values can be constructed using records (products of types) and
 algebraic data types (sums of types).
 
-Records are sets of field names and their values, written `{ foo=7,
-bar="Hello" }`. A field can be add or replaced using a record update `@{
-bar=42 }` which is a function that takes a record. Thus, `@{ bar=42 } { foo=7,
-bar="Hello" }` evaluates to `{ foo=7, bar=42 }`. The sequence of the field
-names does not matter. Extracting a value from a record is done using a record
-selector `$foo` which is also a function from a record to the type of the
-field. Thus, `$foo { foo=7, bar=42 }` evaluates to `7`.
+Records are sets of field names and their values, written `{ foo=7, bar="Hello" }`. A field can be add or replaced using a record update `@{ bar=42 }` which is a function that takes a record. Thus, `@{ bar=42 } { foo=7, bar="Hello" }` evaluates to `{ foo=7, bar=42 }`. The sequence of the field names does not matter. Extracting a value from a record is done using a record selector `$foo` which is also a function from a record to the type of the field. Thus, `$foo { foo=7, bar=42 }` evaluates to `7`.
 
 One stronghold of functional languages is their ability to define algebraic data structures that allow a compact representation of syntax trees. In GDSL, algebraic data types must be declared using a type declaration as follows:
 
