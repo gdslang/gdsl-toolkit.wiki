@@ -70,13 +70,19 @@ See {{{./configure --help}}} for more options.
 Checking out the current sources and building them requires the following tools to be on the current search
 PATH:
 
-  * Automake
-  * Git
+  * automake
+  * autoconf
+  * mlton
+  * libtool
+  * git
 
 After checking out the sources, the configure script has to be generated using the following command:
 
 {{{
 autoreconf -i
 }}}
+
+  * MacOS:
+    * ensure that  `libtool` is not the crippled one from Xcode; if you install a separate version but the `LT_INIT` macro is still not found, try setting `export LIBTOOLIZE=/opt/local/bin/glibtoolize` and `export LIBTOOL=/opt/local/bin/glibtool`
 
 Then follow the instructions above.
