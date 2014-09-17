@@ -1,8 +1,9 @@
 #summary menu structure of the wiki
 
   * [Overview]
+  * [QuickStart]
   * [Installation]
-  * GDSL
+  * [GDSL]
     * [Syntax]
     * [TypeInference Type Inference]
     * [InterfacingC Interfacing to C]
