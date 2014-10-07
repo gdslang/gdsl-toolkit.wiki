@@ -195,6 +195,6 @@ bit at index b in {{{end_mask}}} to one, the programmer configures a deviation
 from that chunk ordering considering memory blocks of size 2^b. As an example,
 consider a processor that accesses the memory through blocks of 8 bytes, each
 containing two 4 byte instruction words. Furthermore, assume the instruction
-words to be in big-endian order (within the 8 byte block) and the bytes of each
-instruction to be encoded using little-endian byte ordering. In this case, a
+words to be in big-endian order (within the 8 byte block) and also the bytes of
+each instruction to be encoded using big-endian byte ordering. In this case, a
 value of {{{'100'}}} is required for {{{end_mask}}}:
