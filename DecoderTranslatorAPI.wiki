@@ -167,5 +167,8 @@ set {{{end_mask}}}, the offset into the code buffer for the next byte to be read
 is calculated as follows:
 
 {{{
-  offset = ((bytes_read + base_address) ^ end_mask) - base_address
+offset = ((bytes_read + base_address) XOR zero_extend(end_mask)) - base_address
 }}}
+
+In the formula, {{{bytes_read}}} represents the number of bytes already read and
+{{{base_address}}} is the base address of the code (see {{{set-code}}}).
