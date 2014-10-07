@@ -182,7 +182,7 @@ the first byte returned by {{{consume}}} to be the byte with the highest address
 within the current instruction word. As an example, consider matching the
 consecutively consumed bytes 0x42, 0x99, 0x12, and 0x77 to a bit pattern:
 
-[https://wiki.gdsl-toolkit.googlecode.com/git/pattern_matching.png]
+[http://wiki.gdsl-toolkit.googlecode.com/git/pattern_matching.png]
 
 Depending on the architecture, the programmer may have to consider two different
 sizes when it comes to byte ordering: the size of a single instruction (or a
