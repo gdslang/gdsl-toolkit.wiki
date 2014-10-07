@@ -163,8 +163,8 @@ into its string representation.
 The {{{endianness}}} function allows the implementor of a decoder to specify the
 endianness of the architecture. The setting influences the order in which bytes
 are read from the input stream. Assuming the programmer used {{{endianness}}} to
-set {{{end_mask}}}, the offset into the code buffer for the next byte to be read
-is calculated as follows:
+set {{{end_mask}}}, the offset into the code buffer for the next byte to be
+consumed is calculated as follows:
 
 {{{
 offset = ((bytes_read + base_address) XOR zero_extend(end_mask)) - base_address
@@ -172,3 +172,15 @@ offset = ((bytes_read + base_address) XOR zero_extend(end_mask)) - base_address
 
 In the formula, {{{bytes_read}}} represents the number of bytes already read and
 {{{base_address}}} is the base address of the code (see {{{set-code}}}).
+
+=== GDSL Decoder Pattern Matching Order ===
+
+In GDSL, decoder patterns are at the heart of each decoder implementation.
+Currently, decoder patterns are matched from left to right expecting the most
+significant bit of an instruction on the very left. As a result, GDSL expects
+the first byte returned by {{{consume}}} to be the byte with the highest address
+within the current instruction word.
+
+Depending on the architecture, the programmer may have to consider two different
+sizes when it comes to byte ordering: the size of a single instruction (or a
+fixed part of it) and the size in which the processor reads from memory.
