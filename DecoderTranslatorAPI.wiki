@@ -1,12 +1,17 @@
-= Required API functions and data types for Decoder/Translator modules =
+= API Syntax =
 
-Decoder/Translator modules have to provide a defined API so that they can be
-loaded by the {{{gdsl-multiplex}}} library. The required functions are described
-in the following. The signature is given using a C-like syntax:
+The signature of functions is given using a C-like syntax:
 
 {{{
 type function_name(type argument, type argument, ...)
 }}}
+
+
+= Required API functions and data types for Decoder/Translator modules =
+
+Decoder/Translator modules have to provide a defined API so that they can be
+loaded by the {{{gdsl-multiplex}}} library. The required functions are described
+in the following.
 
 == Decoder API: Functions ==
 
@@ -150,3 +155,17 @@ into its string representation.
 
 The {{{pretty-arch-id}}} function converts an architecture specific exception
 into its string representation.
+
+= GDSL Decoder API =
+
+== {{{void endianness(vector end_mask)}}} ==
+
+The {{{endianness}}} function allows the implementor of a decoder to specify the
+endianness of the architecture. The setting influences the order in which bytes
+are read from the input stream. Assuming the programmer used {{{endianness}}} to
+set {{{end_mask}}}, the offset into the code buffer for the next byte to be read
+is calculated as follows:
+
+{{{
+  offset = ((bytes_read + base_address) ^ end_mask) - base_address
+}}}
