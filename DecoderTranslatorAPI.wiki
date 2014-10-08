@@ -190,9 +190,9 @@ Depending on the architecture, the programmer may have to consider two different
 sizes when it comes to byte ordering: the size of a single instruction (or a
 fixed part of it) and the size of the chunks the processor reads from memory at
 a time. The default {{{end_mask}}} value is zero; this is correct for processors
-that use a big endian encoding and load each instruction separately. By setting
+that use a big endian encoding and load each instruction separately. *By setting
 bit at index b in {{{end_mask}}} to one, the programmer configures a deviation
-from that chunk ordering considering memory blocks of size 2^b. As an example,
+from that chunk ordering considering memory blocks of size 2^b*. As an example,
 consider a processor that accesses the memory through blocks of 8 bytes, each
 containing two 4 byte instruction words. Furthermore, assume the instruction
 words to be in big-endian order (within the 8 byte block); the bytes of each
