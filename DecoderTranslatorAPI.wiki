@@ -196,7 +196,7 @@ from that chunk ordering considering memory blocks of size 2^b*. As an example,
 consider a processor that accesses the memory through blocks of 8 bytes, each
 containing two 4 byte instruction words. Furthermore, assume the instruction
 words to be in big-endian order (within the 8 byte block); the bytes of each
-instruction are also encoded using big-endian byte ordering. In this case, a
-value of {{{'100'}}} is required for {{{end_mask}}}:
+instruction are also encoded using big-endian ordering. In this case, a value of
+{{{'100'}}} is required for {{{end_mask}}}:
 
 [http://wiki.gdsl-toolkit.googlecode.com/git/offset_calc.png]
