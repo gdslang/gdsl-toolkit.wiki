@@ -14,8 +14,8 @@ in the following.
 
 This section describes the API functions of decoders.
 
-=== {{{config-default : decoder-configuration}}} ===
-Corresponding C function: {{{int_t gdsl_config_default(state_t s)}}}
+=== GDSL: {{{config-default : decoder-configuration}}} | C: {{{int_t
+gdsl_config_default(state_t s)}}} ===
 
 The {{{config-default}}} function returns a default configuration vector for the
 architecture. Each bit of this vector represents one configuration option. The
