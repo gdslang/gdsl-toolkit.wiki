@@ -25,7 +25,11 @@ architecture. Each bit of this vector represents one configuration option. The
 default configuration can be used to decode binary code without
 architecture-specific configuration code.
 
-=== {{{instruction decode(vector configuration)}}} ===
+=== decode ===
+{{{
+decode : (configuration : decoder-configuration) -> S insndata <{} => {}> // GDSL
+insndata_t gdsl_decode(state_t s, int_t config) // C
+}}}
 
 The {{{decode}}} function decodes one instruction read from the input stream. It
 expects the architecture configuration as a parameter; this parameter is a
