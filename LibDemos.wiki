@@ -1,11 +1,17 @@
-= GDSL Toolkit Structure =
+= GDSL Hacker's Corner =
 
 The GDSL toolkit consist of multiple parts:
 
   * The GDSL compiler
   * Specifications for instruction decoders and corresponding semantic translators
+  * A _multiplex library_ that allows an application to load a decoder as shared library at runtime.
+
+Inside the repository, there is more:
+
   * Demo applications
   * Libraries
+
+= The following information is *stale* =
 
 When compiling the toolkit one specific decoder and semantic translator is
 generated. Depending on the host environment a range of demo applications and
@@ -48,4 +54,3 @@ The following libraries are included:
 || [LibX86 libx86] || A C library that eases the interfacing between that GDSL X86 decoder and user applications ||
 || [LibTester libx86-tester] || A library that forms the core of the [X86TestRunner x86-test-runner] tool ||
 || [LibGenerator libx86-generator] || A simple X86 instruction generator ||
-
