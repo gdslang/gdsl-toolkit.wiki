@@ -36,7 +36,11 @@ expects the architecture configuration as a parameter; this parameter is a
 vector consisting of configuration options. The function returns the instruction
 object.
 
-=== {{{asm-insn generalize(instruction insn)}}} ===
+=== generalize ===
+{{{
+generalize : (instruction : insndata) -> asm-insn // GDSL
+asm_insn_t gdsl_generalize(state_t s, insndata_t insn) // C
+}}}
 
 The {{{generalize}}} function turns an instruction into a generic representation
 common to all decoders. This instruction representation allows for a
