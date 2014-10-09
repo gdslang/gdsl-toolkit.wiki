@@ -1,11 +1,8 @@
 = API Syntax =
 
-The signature of functions is given using a C-like syntax:
-
-{{{
-type function_name(type argument, type argument, ...)
-}}}
-
+The signature of functions is given in GDSL using the syntax known from export
+declarations and in C providing the signature of the C interface (using the
+default prefix "gdsl").
 
 = Required API functions and data types for Decoder/Translator modules =
 
@@ -17,7 +14,8 @@ in the following.
 
 This section describes the API functions of decoders.
 
-=== {{{vector config-default()}}} ===
+=== {{{config-default : decoder-configuration}}} ===
+Corresponding C function: {{{int_t gdsl_config_default(state_t s)}}}
 
 The {{{config-default}}} function returns a default configuration vector for the
 architecture. Each bit of this vector represents one configuration option. The
