@@ -13,7 +13,7 @@ You need a working SML compiler/interpreter. We have tested SML/NJ and MLton. We
   * for Ubuntu: `apt-get install mlton`
   * MacOS:
     * install the [http://sourceforge.net/projects/mlton/files/mlton/20130715/mlton-20130715-1.amd64-darwin.gmp-macports.tgz MLton binary pakage]
-    * install the dynamic library version of the GNU Multi-Precision Arithmetic library (GMP), either using [https://www.macports.org MacPorts] or using any other method and putting a link from `/opt/local/lib/libgmp.10.dylib` to wherever this library is installed (e.g. `/sw/lib/gmp5/libgmp.10.dylib` when using [http://finkproject.org fink])
+    * install the dynamic library version of the GNU Multi-Precision Arithmetic library (GMP) using [https://www.macports.org MacPorts] (if you use [http://finkproject.org fink] or some other method, you need to put a link from `/opt/local/lib/libgmp.10.dylib` to wherever this library is installed, e.g. `/sw/lib/gmp5/libgmp.10.dylib` for [http://finkproject.org fink])
 
 Now download the GDSL toolkit `gdsl-toolkit-x.x.x.tar.gz` [http://wiki.gdsl-toolkit.googlecode.com/git/dist/ here].
 
