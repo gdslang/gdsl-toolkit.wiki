@@ -1,0 +1,1 @@
+The GDSL Eclipse plugin offers an Eclipse integration of the GDSL language. Its installation, usage, and development are decribed in the Bachelor's thesis of Daniel Endress.

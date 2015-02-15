@@ -8,6 +8,7 @@
     * [TypeInference Type Inference]
     * [InterfacingC Interfacing to C]
     * [DecoderTranslatorAPI Decoder/Translator API]
+    * [GdslEclipsePlugin Eclipse Plugin]
   * [Specifications]
     * [Intel Intel x86 32/64 bit]
       * [IntelBenchmarks Intel Decoder Benchmarks]
