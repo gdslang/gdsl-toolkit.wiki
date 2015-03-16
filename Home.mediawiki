@@ -1,3 +1,5 @@
+The wiki has not yet been migrated to the format used by Github. For now, please refer to https://code.google.com/p/gdsl-toolkit/wiki/.
+
 #summary Overview of the GDSL toolkit.
 #labels Phase-Requirements
 
