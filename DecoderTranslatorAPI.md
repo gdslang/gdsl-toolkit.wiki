@@ -16,8 +16,8 @@ This section describes the API functions of decoders.
 
 ### config-default
 
-> config-default : decoder-configuration // GDSL
-> int_t gdsl_config_default(state_t s) // C
+> config-default : decoder-configuration *// GDSL*
+> int_t gdsl_config_default(state_t s) *// C*
 
 The **config-default** function returns a default configuration vector for the
 architecture. Each bit of this vector represents one configuration option. The
@@ -25,8 +25,8 @@ default configuration can be used to decode binary code without
 architecture-specific configuration code.
 
 ### decode
-> decode : (configuration : decoder-configuration) -> S insndata <{} => {}> // GDSL
-> insndata_t gdsl_decode(state_t s, int_t config) // C
+> decode : (configuration : decoder-configuration) -> S insndata <{} => {}> *// GDSL*
+> insndata_t gdsl_decode(state_t s, int_t config) *// C*
 
 The **decode** function decodes one instruction read from the input stream. It
 expects the architecture configuration as a parameter; this parameter is a
@@ -34,8 +34,8 @@ vector consisting of configuration options. The function returns the instruction
 object.
 
 ### generalize
-> generalize : (instruction : insndata) -> asm-insn // GDSL
-> asm_insn_t gdsl_generalize(state_t s, insndata_t insn) // C
+> generalize : (instruction : insndata) -> asm-insn *// GDSL*
+> asm_insn_t gdsl_generalize(state_t s, insndata_t insn) *// C*
 
 The **generalize** function turns an instruction into a generic representation
 common to all decoders. This instruction representation allows for a
@@ -183,7 +183,7 @@ the first byte returned by **consume** to be the byte with the highest address
 within the current instruction word. As an example, consider matching the
 consecutively consumed bytes 0x42, 0x99, 0x12, and 0x77 to a bit pattern:
 
-(http://wiki.gdsl-toolkit.googlecode.com/git/pattern_matching.png)
+![Pattern Matching](http://wiki.gdsl-toolkit.googlecode.com/git/pattern_matching.png)
 
 ### Finding the Right *end_mask*
 
@@ -200,4 +200,4 @@ words to be in big-endian order (within the 8 byte block); the bytes of each
 instruction are also encoded using big-endian ordering. In this case, a value of
 **'100'** is required for **end_mask**:
 
-(http://wiki.gdsl-toolkit.googlecode.com/git/offset_calc.png)
+![Offset Calculation](http://wiki.gdsl-toolkit.googlecode.com/git/offset_calc.png)
