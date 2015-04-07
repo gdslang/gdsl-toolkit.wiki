@@ -8,19 +8,21 @@ The wiki has not yet been migrated to the format used by Github. For now, please
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-#summary Overview of the GDSL toolkit.
-#labels Phase-Requirements
+<!---
+summary Overview of the GDSL toolkit.
+labels Phase-Requirements
+-->
 
-= Overview =
+# Overview
 
 The toolkit generates frontends for the analysis of executable code. It is
 meant as a common platform to specify instruction decoders and translations into
 intermediate representations. It consists of a compiler from a domain specific
 language called GDSL to C (other target languages can be added) and several
 decoders and semantic translations. See the [Specifications specifications] for a list of existing
-decoders and semantic translations. The toolkit also contains a few demo [LibDemos applications and libraries].
+decoders and semantic translations. The toolkit also contains a few demo [applications and libraries](LibDemos).
 
-== Generic Decoder Specification Language (GDSL) ==
+## Generic Decoder Specification Language (GDSL)
 
 GDSL is an ML-like functional language that is designed to create decoders from
 byte streams to assembler instructions and from there to a semantics. Its design
@@ -28,7 +30,7 @@ goals can be found [http://www2.in.tum.de/bib/sepp12gdslDetails.html here]. It
 was motivated by a discussion at the Dagstuhl seminar 12051 where the need for a
 public-domain cross-platform frontend was raised.
 
-== GDSL Compiler ==
+## GDSL Compiler
 
 Our compiler for GDSL is written in SML and emits C code. Other output languages
 can be added if needed. The aim of the code generation is to preserve the
