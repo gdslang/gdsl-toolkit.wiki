@@ -1,4 +1,4 @@
-= Supported Architectures =
+# Supported Architectures
 
 Currently, there are specifications for the following architectures:
 
