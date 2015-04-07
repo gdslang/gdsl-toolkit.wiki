@@ -1,6 +1,4 @@
-#summary One-sentence summary of this page.
-
-= Acknowledgements =
+# Acknowledgements
 
 We are very grateful for the contributions from the community, namely:
 
