@@ -2,7 +2,7 @@
 
 Instruction decoders are written in GDSL, a "Generic Decoder Specification Language". GDSL is a functional language whose syntax resembles that of ML. In the following, we use the term *specification* to denote an input GDSL program.
 
-== Compiling a Specification ==
+## Compiling a Specification
 
 The GDSL compiler is invoked by calling **gdslc** with the set of files that make up the specification. File names usually end in **.ml**. The files of existing specifications reside in the **specifications** sub-directory. For instance, in order to compile the Atmel AVR decoder, one issues:
 
