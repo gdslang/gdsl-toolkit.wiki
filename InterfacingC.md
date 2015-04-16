@@ -36,11 +36,11 @@ These types represent integers and string. Currently, the integer is always a 64
 
 Bit vectors with explicit size are represented by the following C structure:
 
-> struct vec {
->   unsigned int size;
->   vec_data_t data;
-> };
-> 
+> struct vec { <br  \>
+>  &nbsp;&nbsp; unsigned int size; <br  \>
+>  &nbsp;&nbsp; vec_data_t data; <br  \>
+> }; <br  \>
+>  <br  \>
 > typedef struct vec vec_t;
 
 Here, ***vec_data_t*** it the type of the bit-vector content. It is currently a 64-bit integer. Thus, it is not possible to write GDSL programs with bit vectors that are larger than 64 bits.
@@ -57,7 +57,7 @@ A decoder can be compiled with the **--prefix=** option in which case each of th
 
 An initial run-time state can be obtained by calling **gdsl_init**. The returned state should be freed by calling **gdsl_destroy**. Note that several states can be active at the same time, making it possible to run GDSL programs in several threads.
 
-### ***void gdsl_set_code(state_t s, char* buf, size_t buf_len, size_t base)***: set the code buffer
+### _void gdsl\_set\_code(state\_t s, char* buf, size\_t buf\_len, size\_t base)_: set the code buffer
 
 The functions sets the buffer that instructions are read from. The *buf* parameter contains the buffer of size *buf_len*. The parameter *base* denotes the address that the built-in GDSL function *ip_get* returns when called after no bytes have been consumed from the buffer, i.e., it denotes the starting address of the buffer.
 
@@ -69,7 +69,7 @@ Query the number of consumed bytes or, equivalently, the current IP relative to 
 
 Set the current code position to this address. The offset is relative to the beginning of the buffer, that is, ***gdsl_seek(s,(gdsl_get_ip_offset(s))*** is for all valid states *s* a no-op.
 
-### ***jmp_buf* gdsl_err_tgt(state_t s)***: Set an exception handler
+### _jmp\_buf* gdsl\_err\_tgt(state\_t s)_: Set an exception handler
 
 An exception handler must be installed by calling **setjmp** with the argument
 returned by this function.
@@ -79,7 +79,7 @@ value 2 if there has been an error (e.g. pattern match failure). In
 both cases, an error message can be retrieved using **gdsl_get_error_message**.
 
 
-### ***char* gdsl_get_error_message(state_t s)***: Query an error message
+### _char* gdsl\_get\_error\_message(state\_t s)_: Query an error message
 
 Retrieve the error message after an exception has been raised.
 
