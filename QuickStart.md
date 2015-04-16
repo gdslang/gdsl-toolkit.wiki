@@ -42,8 +42,8 @@ Be aware that the translator always decodes a basic block, that is, a sequence o
 
 Note that instead of manually entering bytes, you can pipe them from your OS tools. For example, the disassembly of your local `emacs` binary can be shown as follows:
 
-  * Linux: *xxd -p _which emacs_|./gdsl-x86-rreil-demo | less*
-  * Mac OS: __otool -t *which emacs* | sed -n "s/^\[0-9a-f\]\* \\(.\*\)/\1/p" | ./gdsl-x86-rreil-demo  | less__
+  * Linux: *xxd -p ´which emacs´ |./gdsl-x86-rreil-demo | less*
+  * Mac OS: _otool -t ´which emacs´ | sed -n "s/^\[0-9a-f\]\* \\(.\*\\)/\1/p" | ./gdsl-x86-rreil-demo  | less_
 
 The second way of providing input to the demo tools is to pass a file name. The contents of the file is then used as the input blob (hence, the file must contain the bytes of the *.text* section, the demo tools will not read ELF or other object file formats).
 
