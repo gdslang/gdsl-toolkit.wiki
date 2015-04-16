@@ -13,6 +13,7 @@ The following benchmarks show the x86 decoder performance using different GDSL c
 We compared the performance of the GDSL decoder to Intel's XED decoder which is one of the [fastest openly-available decoders for Intel x86](http://www2.in.tum.de/bib/kranz13gdslDetails.html):
 
 | *Decoder*      | *Time* | *Decodable Instruction Count* | *Exe Size* |
+| -------------- | ------ | ----------------------------- | ---------- |
 | XED 2.12       | 1.2s   | 2667248                       | 1344kb     |
 | XED 2.11       | 1.7s   | 2667248                       | 1024kb     |
 | GDSL optimized | 1.1s   | 2667248                       | 295kb      |
