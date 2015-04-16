@@ -3,8 +3,8 @@
 This page gives a quick tutorial on how to install the GDSL toolkit, based on your requirements:
 
   * [Unix](##installation-on-Unix) (gcc or clang on Linux and MacOS)
-  * [Windows](##installation-on-windows] (Visual C)
-  * [Custom Installation](##custom-installation] for more specific needs
+  * [Windows](##installation-on-Windows] (Visual C)
+  * [Custom Installation](##custom-Installation] for more specific needs
 
 ## Installation on Unix
 
