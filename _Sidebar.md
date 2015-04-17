@@ -11,13 +11,13 @@
     * [Intel x86 32/64 bit](Intel)
       * [Intel Decoder Benchmarks](IntelBenchmarks)
       * [Intel Specifications Evaluation](IntelEval)
-    * [Atmel AVR 8-bit](AVR)
-    * [TI MSP430 8-bit](MSP430)
-    * [Contributing](Contributing)
+    * Atmel AVR 8-bit
+    * TI MSP430 8-bit
+    * Contributing
   * [RReil](RReil)
   * [Libraries and Demos](LibDemos)
     * [Libraries](Libraries)
-    * [Demos]
+    * Demos
       * [decoder-cli](DecoderCli)
       * [semantics-cli](SemanticsCli)
       * [semantics-opt](SemanticsOpt)
