@@ -1,6 +1,8 @@
-#summary description of RReil
+<!---
+summary description of RReil
+-->
 
-= RReil: An Intermediate Representation for Value Semantics =
+# RReil: An Intermediate Representation for Value Semantics
 
 In order to perform any analysis of the disassembled instructions, each
 instruction must be given a semantic interpretation. Given our own interest in
@@ -12,7 +14,7 @@ suffices to express how the values of a program are computed. Other semantic
 interpretations such as execution time or energy consumption are, of course,
 possible as well, but RReil does not address theses aspects.
 
-= Advantages of RReil =
+# Advantages of RReil
 
 There are many intermediate representations that are specifically geared towards
 expressing the semantics of assembler instructions. The design goal for RReil
@@ -21,7 +23,7 @@ size of the resulting RReil code can be reduced by performing cheap
 optimizations. We detail the latter aspect below.
 
 The translation into semantics can be done on an instruction-by-instruction
-basis. However, the result of translating, say, an Intel `ADD` instruction
+basis. However, the result of translating, say, an Intel *ADD* instruction
 contains more than 10 RReil instructions which are necessary to express how the
 various flags are affected by the `ADD` instruction. A more concise semantics
 can be obtained by translating a whole basic block at a time, that is, all
@@ -48,8 +50,8 @@ obtained from translating Intel assembler can be applied to semantics obtained
 from translating, say, ARM assembler. Moreover, as more optimizations are added,
 all frontends benefit from the simpler intermediate representation.
 
-= Papers =
+# Papers
 
 For more information on RReil, see our papers
-[http://www2.in.tum.de/bib/sepp11preciseDetails.html Precise Static Analysis of Binaries by Extracting Relational Information] and
-[http://www2.in.tum.de/bib/kranz13gdslDetails.html GDSL: A Universal Toolkit for Giving Semantics to Machine Language].
+[Precise Static Analysis of Binaries by Extracting Relational Information](http://www2.in.tum.de/bib/sepp11preciseDetails.html) and
+[GDSL: A Universal Toolkit for Giving Semantics to Machine Language](http://www2.in.tum.de/bib/kranz13gdslDetails.html).
