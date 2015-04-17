@@ -4,11 +4,11 @@ decoder-cli - command line tool that invokes a GDSL decoder
 
 # Synopsis
 
-*decoder-cli* [-m] [-d]
+**decoder-cli** [-m] [-d]
 
 # Description
 
-The *decoder-cli* tool reads a machine instruction given as a sequence of
+The **decoder-cli** tool reads a machine instruction given as a sequence of
 hexadecimal constants from its standard input and afterwards calls a GDSL
 decoding function in order to decode it. The result is printed using the
 associated GDSL pretty printer. The tool can either be compiled to be

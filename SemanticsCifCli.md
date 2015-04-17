@@ -1,15 +1,15 @@
-= Name =
+# Name
 
 semantics-cif-cli - command line tool that demonstrates the GDSL RReil C
 interface
 
-= Synopsis =
+# Synopsis
 
-*semantics-cif-cli*
+**semantics-cif-cli**
 
-= Description =
+# Description
 
-The *semantics-cif-cli* tool reads a machine instruction given as a sequence of
+The **semantics-cif-cli** tool reads a machine instruction given as a sequence of
 hexadecimal constants from its standard input and afterwards calls a GDSL
 decoding and semantic translator functions in order to decode and translate it
 into value semantics. The resulting RReil code is then used to demonstrate the
@@ -19,6 +19,6 @@ a C program to rebuild the AST using self-defined data structures. The approach
 is also well-suited for the implementation of adapter libraries that interface a
 GDSL program with a program written in other languages, e.g. Java.
 
-= Command Line Options =
+# Command Line Options
 
 The tool does not expect any command line options.
