@@ -60,7 +60,7 @@ languages. As an example, the following example updates the internal state to
 5, reads this state, sets it to 6, reads this value and returns their sum:
 
 
-> \# const resturns a one-argument function that always returns x
+> \# const resturns a one-argument function that always returns x <br  \>
 > val const x = <br  \>
 > &nbsp;&nbsp;  let <br  \>
 > &nbsp;&nbsp;&nbsp;&nbsp;    val set y = x <br  \>
@@ -89,10 +89,8 @@ one definition, a decoder can have several definitions that accumulate. For
 instance, the following decoder `d` pattern matches against either a byte
 sequence starting with `0x01` or `0x02` and fails otherwise:
 
-{{{
-val d [0x01] = return "found 01"
-val d [0x02] = return "found 02"
-}}}
+    val d [0x01] = return "found 01"
+     val d [0x02] = return "found 02"
 
 A failing decoder raises an exception at runtime that can be caught by the
 programmer. A decoder can be written to match patterns of different lengths.
