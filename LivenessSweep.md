@@ -5,12 +5,12 @@ collect statistical data
 
 # Synopsis
 
-*liveness-sweep* [--elf] [--offset offset] [--children] [--single] [--cleanup]
+**liveness-sweep** [--elf] [--offset offset] [--children] [--single] [--cleanup]
 [--latex] --file file0 [--file file1 ...]
 
 # Description
 
-The *liveness-sweep* tool reads machine instructions from one or more files and
+The **liveness-sweep** tool reads machine instructions from one or more files and
 calls GDSL decoding and translation functions in order to decode and translate
 them into RReil. The user may either specify the byte range of the file(s) to
 process manually or use ELF files (in this case the instructions are taken from
