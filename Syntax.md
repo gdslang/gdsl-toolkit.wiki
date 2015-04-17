@@ -188,13 +188,13 @@ evaluates to true. Consider the following rule:
     val arg ['0101'] = update (const 5)
     val arg ['1010'] = update (const 0)
 
-Here, the function *isFive* is passed the internal state (and integer which is 5 or 0, depending on the `arg` decoder). The function **otherwise** is pre-defined in the *prelude.ml* file and always returns true so that the second rule is taken if *isFive* returns false. Examples of guards can be found in the decoder in *specifications/x86/x86.ml*.
+Here, the function *isFive* is passed the internal state (and integer which is 5 or 0, depending on the *arg* decoder). The function **otherwise** is pre-defined in the *prelude.ml* file and always returns true so that the second rule is taken if *isFive* returns false. Examples of guards can be found in the decoder in *specifications/x86/x86.ml*.
 
 ## Data Types
 
 The base types of GDSL are integers, strings, and bit-vectors of fixed size. Their operations are as follows:
 
-  * Integers literals are decimal digits or hexadecimal numbers written *0xABCD*. Operations are __+__, __-__, __*__, __/z__ (division with rounding towards zero), __/m__ (towards minus infinity), __/p__ (towards plus infinity) and the relational tests __<__, __<=__, __===___ (note that __==__ is equality of vectors), __>=__, __>__.
+  * Integers literals are decimal digits or hexadecimal numbers written *0xABCD*. Operations are __+__, __-__, __*__, __/z__ (division with rounding towards zero), __/m__ (towards minus infinity), __/p__ (towards plus infinity) and the relational tests __<__, __<=__, __===__ (note that __==__ is equality of vectors), __>=__, __>__.
 
   * String constants *"I am a string"* can be concatenated using the infix operator __+++__. Internally, strings are ropes, that is, a data structure that represents a concatenation of strings as a tree of string literals. When passing a string to a C function, a rope (GDSL string) can be converted to a pointer to a NUL-terminated string using the function **string-from-rope**. An integer can be turned into a string using **show-int**.
 
