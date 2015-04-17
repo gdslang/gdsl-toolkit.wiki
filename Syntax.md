@@ -1,29 +1,25 @@
-= Syntax of GDSL =
+# Syntax of GDSL
 
 The GDSL compiler translates a complete program at a time. This program may be
 spread over several files. By using certain files (such as
-`specifications/basis/prelude`) in several decoders, we can re-use certain
+*specifications/basis/prelude*) in several decoders, we can re-use certain
 functions or type definitions.
 
-== Language Basics ==
+## Language Basics
 
-Functions and constants are defined using the keyword `val` followed by the function name and its arguments (if any):
+Functions and constants are defined using the keyword *val* followed by the function name and its arguments (if any):
 
-{{{
-val f x y = x*x+y*y
-}}}
+> val f x y = x\*x+y\*y
 
-The function body `x*x+y*y` is an expression which can contain local definitions that are defined using a `let` construct. The function above can thus be rewritten as follows:
+The function body __x\*x+y\*y__ is an expression which can contain local definitions that are defined using a **let** construct. The function above can thus be rewritten as follows:
 
-{{{
-val f x y =
-  let
-     val double x = x*x
-     val sum x y = x+y
-  in
-     sum (double x) (double y)
-  end
-}}}
+> val f x y = <br  \>
+>  &nbsp;&nbsp; let <br  \>
+>   &nbsp;&nbsp;&nbsp;&nbsp;   val double x = x\*x <br  \>
+>   &nbsp;&nbsp;&nbsp;&nbsp;   val sum x y = x+y <br  \>
+>  &nbsp;&nbsp; in <br  \>
+>   &nbsp;&nbsp;&nbsp;&nbsp;   sum (double x) (double y) <br  \>
+>  &nbsp;&nbsp; end <br  \>
 
 Note that a function call is written by the function name followed by its
 arguments, so that compound arguments must be put into parenthesis. The
@@ -31,65 +27,61 @@ sequence of declarations does not matter and functions may be mutually
 recursive. Any top-level constant is evaluated when initializing the GDSL
 runtime, so they are always evaluated once.
 
-== State Monad ==
+## State Monad
 
 GDSL is a pure functional language, that is, variables can not be updated by
 side-effects. In order to conveniently pass around a state, GDSL provides
-so-called _monadic actions_ which are functions that implicitly take a state
+so-called __monadic actions__ which are functions that implicitly take a state
 and return a modified state. (Haskell programmers say that functions have the
-type of a state monad.) These actions are executed in sequence using the `do`
+type of a state monad.) These actions are executed in sequence using the *do*
 keyword:
 
-{{{
-val action = do
-  res1 <- action1;
-  res2 <- action2;
-  action3
-end
-}}}
+> val action = do <br  \>
+>  &nbsp;&nbsp; res1 <- action1; <br  \>
+>  &nbsp;&nbsp; res2 <- action2; <br  \>
+>  &nbsp;&nbsp; action3 <br  \>
+> end
 
-The `do`-notation is thus used to compose actions so that they are evaluated
-in sequence, meaning that the input state of `action` is passed to `action1`
-whose result is passed to `action2`, then to `action3` and after that, the
-state is returned by `action`. Each action may return an additional result that can be bound to a variable using a left arrow; here the result `res1` of `action1` can be used as argument to `action2`. The result of the last action `action3` is returned as the result from `action`. 
+The *do*-notation is thus used to compose actions so that they are evaluated
+in sequence, meaning that the input state of *action* is passed to *action1*
+whose result is passed to *action2*, then to *action3* and after that, the
+state is returned by *action*. Each action may return an additional result that can be bound to a variable using a left arrow; here the result *res1* of *action1* can be used as argument to *action2*. The result of the last action *action3* is returned as the result from *action*. 
 
-All actions ultimately boil down to performing three built-in actions: `query`
-and `update` and `return`, all of them taking one argument. The action `query
-f` applies the function `f` to the internal state and returns the result (the
-state is unchanged). `update f` applies `f` to the internal state and the
-result becomes the output state of `update f`. The return value of the action
-is `()` (the empty tuple) which can only be discarded. Finally, `return v`
-leaves the state unchanged and simply returns the value `v`. The `return` is
-like the `let` keyword in that it can be used to bind a value to a variable.
-Thus, it does not alter the control flow as the `return` keyword in imperative
+All actions ultimately boil down to performing three built-in actions: **query**
+and **update** and **return**, all of them taking one argument. The action *query
+f* applies the function *f* to the internal state and returns the result (the
+state is unchanged). *update f* applies *f* to the internal state and the
+result becomes the output state of *update f*. The return value of the action
+is *()* (the empty tuple) which can only be discarded. Finally, *return v*
+leaves the state unchanged and simply returns the value *v*. The **return** is
+like the **let** keyword in that it can be used to bind a value to a variable.
+Thus, it does not alter the control flow as the **return** keyword in imperative
 languages. As an example, the following example updates the internal state to
 5, reads this state, sets it to 6, reads this value and returns their sum:
 
-{{{
-# const resturns a one-argument function that always returns x
-val const x =
-  let
-    val set y = x
-  in
-    set
-  end
-# the identity function
-val id x = x
 
-val action =
-      do
-         update (const 5);
-         x <- query id;
-         update (const 6);
-         y <- query id;
-         return (x+y)
-      end
-    end
-}}}
+> \# const resturns a one-argument function that always returns x
+> val const x = <br  \>
+> &nbsp;&nbsp;  let <br  \>
+> &nbsp;&nbsp;&nbsp;&nbsp;    val set y = x <br  \>
+> &nbsp;&nbsp;  in <br  \>
+> &nbsp;&nbsp;&nbsp;&nbsp;    set <br  \>
+> &nbsp;&nbsp;  end <br  \>
+> \# the identity function <br  \>
+> val id x = x <br  \>
+> <br  \>
+> val action = <br  \>
+> &nbsp;&nbsp;  do <br  \>
+> &nbsp;&nbsp;&nbsp;&nbsp;         update (const 5); <br  \>
+> &nbsp;&nbsp;&nbsp;&nbsp;         x <- query id; <br  \>
+> &nbsp;&nbsp;&nbsp;&nbsp;         update (const 6); <br  \>
+> &nbsp;&nbsp;&nbsp;&nbsp;         y <- query id; <br  \>
+> &nbsp;&nbsp;&nbsp;&nbsp;         return (x+y) <br  \>
+> &nbsp;&nbsp;      end
 
 Being able to pass a state implicitly is key to define very succinct decoders, which are discussed next.
 
-== Decoder Declarations ==
+## Decoder Declarations
 
 Decoders are a special kind of functions that pattern match against an
 implicit internal byte stream. In contrast to functions which can only have
