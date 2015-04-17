@@ -16,7 +16,7 @@
     * Contributing
   * [RReil](RReil)
   * [Libraries and Demos](LibDemos)
-    * [Libraries](Libraries)
+    * Libraries
     * Demos
       * [decoder-cli](DecoderCli)
       * [semantics-cli](SemanticsCli)
