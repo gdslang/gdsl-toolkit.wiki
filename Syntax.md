@@ -9,13 +9,13 @@ functions or type definitions.
 
 Functions and constants are defined using the keyword *val* followed by the function name and its arguments (if any):
 
-    val f x y = x\*x+y\*y
+    val f x y = x*x+y*y
 
 The function body __x\*x+y\*y__ is an expression which can contain local definitions that are defined using a **let** construct. The function above can thus be rewritten as follows:
 
     val f x y =
     let
-       val double x = x**x 
+       val double x = x*x 
        val sum x y = x+y 
     in 
        sum (double x) (double y) 
@@ -60,14 +60,14 @@ languages. As an example, the following example updates the internal state to
 5, reads this state, sets it to 6, reads this value and returns their sum:
 
 
-    \# const resturns a one-argument function that always returns x 
+    # const resturns a one-argument function that always returns x 
     val const x = 
       let 
         val set y = x 
       in 
         set 
       end 
-    \# the identity function 
+    # the identity function 
     val id x = x 
      
     val action = 
@@ -127,8 +127,8 @@ into the internal state. The content of the internal state can then be
 extracted when constructing the result of the main decoder. The following
 definition is equivalent to the one above:
 
-    \# take the argument and concatenate it to the string in the state
-    \# (here +++ denotes string concatenation)
+    # take the argument and concatenate it to the string in the state
+    # (here +++ denotes string concatenation)
     val genRes mnemonic = do
       arg <- query id;
       return ("mnmeonic" +++ arg)
@@ -169,7 +169,7 @@ Most instruction sets are quite orthogonal in their pattern space and often use 
 More examples for common bit patterns can be found in
 the *specifications/avr/avr.ml* decoder file.
 
-=== Guards ===
+### Guards
 
 Occasionally, a decoder has a mode that determines which instruction is
 generated. In this case, the same pattern matches but further tests on the
@@ -179,68 +179,61 @@ that is passed the internal state of the decoder and that then return true or
 false. The right-hand side of the guard is only executed if the guard
 evaluates to true. Consider the following rule:
 
-{{{
-val isFive x = x==5
+    val isFive x = x==5
+    
+    val d ['0000 arg']
+     | isFive = "the arg is five"
+     | otherwise = "the arg is not five"
+    
+    val arg ['0101'] = update (const 5)
+    val arg ['1010'] = update (const 0)
 
-val d ['0000 arg'] | isFive = "the arg is five"
-                   | otherwise = "the arg is not five"
+Here, the function *isFive* is passed the internal state (and integer which is 5 or 0, depending on the `arg` decoder). The function **otherwise** is pre-defined in the *prelude.ml* file and always returns true so that the second rule is taken if *isFive* returns false. Examples of guards can be found in the decoder in *specifications/x86/x86.ml*.
 
-val arg ['0101'] = update (const 5)
-val arg ['1010'] = update (const 0)
-}}}
-
-Here, the function `isFive` is passed the internal state (and integer which is 5 or 0, depending on the `arg` decoder). The function `otherwise` is pre-defined in the `prelude.ml` file and always returns true so that the second rule is taken if `isFive` returns false. Examples of guards can be found in the decoder in `specifications/x86/x86.ml`.
-
-== Data Types ==
+## Data Types
 
 The base types of GDSL are integers, strings, and bit-vectors of fixed size. Their operations are as follows:
 
-  * Integers literals are decimal digits or hexadecimal numbers written `0xABCD`. Operations are `+`, `-`, `*`, `/z` (division with rounding towards zero), `/m` (towards minus infinity), `/p` (towards plus infinity) and the relational tests `<`, `<=`, `===` (note that `==` is equality of vectors), `>=`, `>`.
+  * Integers literals are decimal digits or hexadecimal numbers written *0xABCD*. Operations are __+__, __-__, __*__, __/z__ (division with rounding towards zero), __/m__ (towards minus infinity), __/p__ (towards plus infinity) and the relational tests __<__, __<=__, __===___ (note that __==__ is equality of vectors), __>=__, __>__.
 
-  * String constants `"I am a string"` can be concatenated using the infix operator `+++`. Internally, strings are ropes, that is, a data structure that represents a concatenation of strings as a tree of string literals. When passing a string to a C function, a rope (GDSL string) can be converted to a pointer to a NUL-terminated string using the function `string-from-rope`. An integer can be turned into a string using show-int`.
+  * String constants *"I am a string"* can be concatenated using the infix operator __+++__. Internally, strings are ropes, that is, a data structure that represents a concatenation of strings as a tree of string literals. When passing a string to a C function, a rope (GDSL string) can be converted to a pointer to a NUL-terminated string using the function **string-from-rope**. An integer can be turned into a string using **show-int**.
 
-  * Bit vectors literals are written '100100' and have a fixed size. Bit vectors can be pattern matched in `case` statements using the bit patterns shown earlier (without subdecoders). Two bit vectors can be concatenated using the infix operator '^'. Two vectors of equal size can be combined using the functions `and` and `or`. A vector can be negated using `not` and compared using `==`. Functions that take bit vectors can be polymorphic in the size of the bit vectors.
+  * Bit vectors literals are written *100100* and have a fixed size. Bit vectors can be pattern matched in **case** statements using the bit patterns shown earlier (without subdecoders). Two bit vectors can be concatenated using the infix operator **^**. Two vectors of equal size can be combined using the functions **and** and **or**. A vector can be negated using **not** and compared using **==**. Functions that take bit vectors can be polymorphic in the size of the bit vectors.
 
-Bit vectors of size one are used as Booleans. In particular, GDSL features the standard `if cond then expr1 else expr2` construct that is equivalent to the following `case`-statement:
+Bit vectors of size one are used as Booleans. In particular, GDSL features the standard *if cond then expr1 else expr2* construct that is equivalent to the following *case*-statement:
 
-{{{
-case cond of
-    '1' : expr1
-  | '0' : expr2
-end
-}}}
+    case cond of
+       '1' : expr1
+     | '0' : expr2
+    end
 
 More complex values can be constructed using records (products of types) and
 algebraic data types (sums of types).
 
-Records are sets of field names and their values, written `{ foo=7, bar="Hello" }`. A field can be add or replaced using a record update `@{ bar=42 }` which is a function that takes a record. Thus, `@{ bar=42 } { foo=7, bar="Hello" }` evaluates to `{ foo=7, bar=42 }`. The sequence of the field names does not matter. Extracting a value from a record is done using a record selector `$foo` which is also a function from a record to the type of the field. Thus, `$foo { foo=7, bar=42 }` evaluates to `7`.
+Records are sets of field names and their values, written **{ foo=7, bar="Hello" }**. A field can be add or replaced using a record update **@{ bar=42 }** which is a function that takes a record. Thus, **@{ bar=42 } { foo=7, bar="Hello" }** evaluates to **{ foo=7, bar=42 }**. The sequence of the field names does not matter. Extracting a value from a record is done using a record selector **$foo** which is also a function from a record to the type of the field. Thus, **$foo { foo=7, bar=42 }** evaluates to *7*.
 
 One stronghold of functional languages is their ability to define algebraic data structures that allow a compact representation of syntax trees. In GDSL, algebraic data types must be declared using a type declaration as follows:
 
-{{{
-type adt
-  = Con1
-  | Con2 of int
-}}}
+    type adt =
+       Con1
+     | Con2 of int
 
-Here, the new type `adt` is declared which has two variants: it can either
-have the value `Con1` or the value `Con2 x` where `x` must be an integer. The
-payload of the constructor `Con2` can be extracted using pattern matching as
+Here, the new type *adt* is declared which has two variants: it can either
+have the value *Con1* or the value *Con2 x* where *x* must be an integer. The
+payload of the constructor *Con2* can be extracted using pattern matching as
 follows:
 
-{{{
-val f v = case v of
-    Con1 : "v contains Con1"
-  | Con2 x : "v contains Con2 with value " ^ show-int x
-end
-}}}
+    val f v =
+      case v of
+         Con1 : "v contains Con1"
+       | Con2 x: "v contains Con2 with value " ^ show-int x
+      end
 
-In order to write a compilable program, it also has to pass the [TypeInference type checker].
-
+In order to write a compilable program, it also has to pass the [type checker](TypeInference).
 
 
 
 
 The syntax of GDSL is presented in
-[http://www2.in.tum.de/bib/sepp12gdslDetails.html GDSL: A Generic Decoder Specification Language for Interpreting Machine Language] and
-[http://www2.in.tum.de/bib/kranz13gdslDetails.html GDSL: A Universal Toolkit for Giving Semantics to Machine Language].
+[GDSL: A Generic Decoder Specification Language for Interpreting Machine Language](http://www2.in.tum.de/bib/sepp12gdslDetails.html) and
+[GDSL: A Universal Toolkit for Giving Semantics to Machine Language](http://www2.in.tum.de/bib/kranz13gdslDetails.html).
