@@ -50,11 +50,11 @@ instruction manual (the version used is from May 2012):
 
 ## Releases
 
-| *Version* | *Date*     | *Platform* | *URL*                                                                       |
-| --------- |:----------:|:----------:| --------------------------------------------------------------------------- |
-| 0.9.0     | 23.10.2013 | Unix       | http://wiki.gdsl-toolkit.googlecode.com/git/dist/gdsl-toolkit-0.9.0.tar.gz  |
-| 0.9.1     | 21.01.2014 | Unix       | http://wiki.gdsl-toolkit.googlecode.com/git/dist/gdsl-toolkit-0.9.1.tar.gz  |
-| 1.0.0     | 17.09.2014 | Unix       | http://wiki.gdsl-toolkit.googlecode.com/git/dist/gdsl-toolkit-1.0.0.tar.gz  |
-| 1.0.0     | 17.09.2014 | Windows    | http://wiki.gdsl-toolkit.googlecode.com/git/dist/win-gdsl-toolkit-1.0.0.zip |
+| *Version* | *Date*     | *Platform* | *URL*                                                                        |
+| --------- |:----------:|:----------:| ---------------------------------------------------------------------------- |
+| 0.9.0     | 23.10.2013 | Unix       | https://github.com/gdslang/gdsl-toolkit/wiki/dist/gdsl-toolkit-0.9.0.tar.gz  |
+| 0.9.1     | 21.01.2014 | Unix       | https://github.com/gdslang/gdsl-toolkit/wiki/dist/gdsl-toolkit-0.9.1.tar.gz  |
+| 1.0.0     | 17.09.2014 | Unix       | https://github.com/gdslang/gdsl-toolkit/wiki/dist/gdsl-toolkit-1.0.0.tar.gz  |
+| 1.0.0     | 17.09.2014 | Windows    | https://github.com/gdslang/gdsl-toolkit/wiki/dist/win-gdsl-toolkit-1.0.0.zip |
 
 
