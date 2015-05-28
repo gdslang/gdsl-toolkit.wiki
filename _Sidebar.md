@@ -11,7 +11,7 @@
     * [Intel x86 32/64 bit](Intel)
       * [Intel Decoder Benchmarks](IntelBenchmarks)
       * [Intel Specifications Evaluation](IntelEval)
-    * [Imagination Tech. MIPS32](MIPS32)
+    * [MIPS32](MIPS32)
     * Atmel AVR 8-bit
     * TI MSP430 8-bit
     * Contributing
