@@ -56,5 +56,7 @@ instruction manual (the version used is from May 2012):
 | 0.9.1     | 21.01.2014 | Unix       | https://github.com/gdslang/gdsl-toolkit/wiki/dist/gdsl-toolkit-0.9.1.tar.gz  |
 | 1.0.0     | 17.09.2014 | Unix       | https://github.com/gdslang/gdsl-toolkit/wiki/dist/gdsl-toolkit-1.0.0.tar.gz  |
 | 1.0.0     | 17.09.2014 | Windows    | https://github.com/gdslang/gdsl-toolkit/wiki/dist/win-gdsl-toolkit-1.0.0.zip |
+| 1.1.0     | 28.05.2015 | Unix       | https://github.com/gdslang/gdsl-toolkit/wiki/dist/gdsl-toolkit-1.1.0.tar.gz  |
+| 1.1.0     | 28.05.2015 | Windows    | https://github.com/gdslang/gdsl-toolkit/wiki/dist/win-gdsl-toolkit-1.1.0.zip |
 
 
