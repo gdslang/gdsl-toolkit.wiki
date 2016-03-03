@@ -51,8 +51,9 @@ The following libraries are included:
 | [libmemstream](LibMemstream)          | The POSIX memstream library for BSD (http://piumarta.com/software/memstream) |
 | [libgdwrap](LibGdwrap)                | A legacy GDSL interface wrapper library |
 | [libgdsl-multiplex](LibGdslMultiplex) | A C library allowing an application to dynamically load GDSL decoders and semantic translators at runtime |
-| [librreil](LibRReil)                  | A C library containing data structures and functions for the RReil intermediate language |
-| [libjrreil](LibJRReil)                | A GDSL RReil Java library; this library allows Java programs to translate machine code into RReil using the GDSL specifications |
+| [libcgdsl](LibCgdsl)                  | A C library containing data structures and functions for the RReil intermediate language as well as for interfacing with the decoder and the translator |
+| [libcppgdsl](LibCppgdsl)              | A C++ library containing data structures and functions for the RReil intermediate language as well as for interfacing with the decoder and the translator |
+| [libjgdsl](LibJgdsl)              | A C++ library containing data structures and functions for the RReil intermediate language as well as for interfacing with the decoder and the translator |
 | [libx86](LibX86)                      | A C library that eases the interfacing between that GDSL X86 decoder and user applications |
 | [libx86-tester](LibTester)            | A library that forms the core of the [x86-test-runner](X86TestRunner) tool |
 | [libx86-generator](LibGenerator)      | A simple X86 instruction generator |
